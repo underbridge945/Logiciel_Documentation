@@ -1,0 +1,36 @@
+{
+                "commandes": {
+                                "commande1": {
+                                                "description": "this one",
+                                                "categorie": "exemple",
+                                                "_fconfig": {
+                                                                "fiche1": {
+                                                                                "link": "D:/LogicielV2/db/exemplefiche.txt",
+                                                                                "description": "this one"
+                                                                },
+                                                                "fiche2": {
+                                                                                "link": "exemple",
+                                                                                "description": "description"
+                                                                }
+                                                }
+                                },
+                                "commande2": {
+                                                "description": "test",
+                                                "categorie": "test",
+                                                "_fconfig": {
+                                                                "fiche1": {
+                                                                                "link": "exemple",
+                                                                                "description": "description"
+                                                                },
+                                                                "fiche2": {
+                                                                                "link": "exemple",
+                                                                                "description": "description"
+                                                                }
+                                                }
+                                },
+                                "_fconfig": {
+                                                "nvlfichetest": {
+                                                                "description": "test",
+                                                                "link": "D:/LogicielV2/db/nvlfichetest.txt"
+                                                                }
+                                                        }}}
