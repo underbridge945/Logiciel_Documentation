@@ -27,10 +27,5 @@
                                                                                 "description": "description"
                                                                 }
                                                 }
-                                },
-                                "_fconfig": {
-                                                "nvlfichetest": {
-                                                                "description": "test",
-                                                                "link": "D:/LogicielV2/db/nvlfichetest.txt"
-                                                                }
-                                                        }}}
+                                }
+                                }}
