@@ -1,0 +1,194 @@
+from pathlib import Path
+import json
+
+#Sauvegarder une modification de l'arborescence du dictionnaire Json
+def sauvegarder_json(lecteur_racine, chemin):
+    chemin = Path(chemin)
+
+    # Conversion avant de toucher au fichier original
+    try:
+        contenu = json.dumps(
+            lecteur_racine,
+            ensure_ascii=False,
+            indent=16
+    )
+
+        fichier_temporaire = chemin.with_suffix(".tmp")
+
+        fichier_temporaire.write_text(contenu, encoding="utf-8")
+
+        # Remplace l'ancien JSON seulement si tout s'est bien passé
+        fichier_temporaire.replace(chemin)
+    except Exception as erreur:
+         print(type(erreur).__name__)
+         raise
+         
+
+#Ajouter une imbrication au dictionnaire
+def ajout_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, contenu_res):
+
+    if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                print("Erreur// impossible de modifier l'espace _fconfig")
+                return
+   
+    while True:
+            verif = None
+            old_str = None
+            nv_dict_nom = input('Key : ').strip().lower()
+            nv_dict_nom = '_'.join(nv_dict_nom.split())
+
+            if nv_dict_nom in contenu_res:
+                print("Erreur// Impossible d'utiliser ce nom.")
+                continue
+            if nv_dict_nom == 'back':
+                print('annulé')
+                return
+            if nv_dict_nom in lecteur and isinstance(lecteur[nv_dict_nom], dict):
+                print('Erreur// Ce nom est déjà utilisé par un dict existant dans ce lecteur')
+                continue
+
+            if nv_dict_nom in lecteur and isinstance(lecteur[nv_dict_nom], str):
+                while True:
+                    
+                        verif = input('Attention, cette nom pointe déjà un contenu str, poursuivre ?\nNon = N\nOui = Y/O ').strip().lower()
+                        if verif in ('y', 'o'):
+                            old_str = lecteur.get(nv_dict_nom)
+                            break
+
+                        if verif == 'n':
+                            print('Entrez une nouvelle key valide')
+                            break
+                            
+                        if verif == 'back':
+                            print('annulé')
+                            return
+                        else:
+                            print('Erreur// Saisie invalide.')
+                            continue
+            if verif == 'n':
+                 continue
+            else:
+                break
+            
+    nvrepertoire = nv_dict_nom
+    nvchemin = chemin_actuel + nv_dict_nom +('/')
+    lecteur[nv_dict_nom] = {'_repertoire' : nvrepertoire, '_chemindict' : (nvchemin)}
+
+    try:
+        sauvegarder_json(lecteurracine, rtr / 'json' / 'exempleindex.json')
+
+    except Exception as erreur:
+        lecteur.pop(nv_dict_nom, None)
+        if old_str is not None:
+            lecteur[nv_dict_nom] = old_str
+        print('Echec de la création du dict.')
+        return
+
+
+    print('Modification réussie.')
+
+
+#Creation d'une fiche + création de son dictionnaire contenant ses données de config si il n'en existe pas dans le lecteur actuel
+#lecteur_fconfig = lecteur.setdefault('_config, {})
+#lorsque l'accés à uconfig sera restreint
+def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict):
+    while True:
+        if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                lecteur_fconfig = lecteur
+        elif '_fconfig' not in lecteur:
+                lecteur_fconfig = lecteur['_fconfig'] = {}
+        else: 
+                lecteur_fconfig = lecteur['_fconfig']
+
+
+        nouvelle_fiche_nom=input("Nommez la fiche : ").lower().strip()
+        nouvelle_fiche_nom = '_'.join(nouvelle_fiche_nom.split())
+
+        if nouvelle_fiche_nom == 'back':
+            if not lecteur_fconfig:
+                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                    ancien_lecteur.pop('_fconfig', None)
+                else:
+                    lecteur.pop('_fconfig', None)
+
+            print('annulé')
+            break
+        if nouvelle_fiche_nom == '':
+             print("Erreur// Le nom ne peut pas être vide.")
+        if nouvelle_fiche_nom in lecteur_fconfig:
+            print("Erreur// ce nom de fiche existe déjà")
+            continue
+
+        nouvelle_fiche_description=input("Ajoutez une description : ").lower().strip()
+
+        if nouvelle_fiche_description == 'back':
+            if not lecteur_fconfig:
+                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                    ancien_lecteur.pop('_fconfig', None)
+                else:
+                    lecteur.pop('_fconfig', None)
+
+            print('annulé')
+            break
+
+        nouvelle_fiche_filename=(f"{nouvelle_fiche_nom}.txt")
+        nouvelle_fiche_link=(f"{rtr}/{chemin_dict}/{nouvelle_fiche_filename}")
+
+        chemin_fiche = Path(nouvelle_fiche_link)
+
+        try:
+            chemin_fiche.parent.mkdir(parents=True, exist_ok=True)
+            
+            chemin_fiche.touch(exist_ok=False)
+
+        except FileExistsError:
+            print("Ce nom de fichier est déjà pris.")
+            if not lecteur_fconfig:
+                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                    ancien_lecteur.pop('_fconfig', None)
+                else:
+                    lecteur.pop('_fconfig', None)
+            continue
+                 
+        except Exception as erreur1:
+            if not lecteur_fconfig:
+                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                    ancien_lecteur.pop('_fconfig', None)
+                else:
+                    lecteur.pop('_fconfig', None)
+            print (type(erreur1).__name__)
+            print('Echec de creation de la fiche')
+            continue
+        
+
+        
+        try:
+            lecteur_fconfig[nouvelle_fiche_nom] = {
+                'description': nouvelle_fiche_description,
+                'link': nouvelle_fiche_link
+            }
+
+            sauvegarder_json(
+                lecteur_racine,
+                rtr / "json" / "exempleindex.json"
+            )
+
+        except Exception as erreur:
+            lecteur_fconfig.pop(nouvelle_fiche_nom, None)
+
+            if not lecteur_fconfig:
+                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
+                    ancien_lecteur.pop('_fconfig', None)
+                else:
+                    lecteur.pop('_fconfig', None)
+
+            chemin_fiche.unlink(missing_ok=True)
+
+            print(type(erreur).__name__)
+            print("Échec de la création fiche")
+            continue
+
+        print("Modification réussie.")
+        
+
+        break
