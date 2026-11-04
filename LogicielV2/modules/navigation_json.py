@@ -51,4 +51,3 @@ def fiches(lecteur):
 
 racine = Path(__file__).parent.parent.resolve()
 os.chdir(racine)
-print(os.getcwd())
