@@ -3,9 +3,11 @@ import json
 
 #Sauvegarder une modification de l'arborescence du dictionnaire Json
 def sauvegarder_json(lecteur_racine, chemin):
+
+    #Conversion du chemin str --> Path
     chemin = Path(chemin)
 
-    # Conversion avant de toucher au fichier original
+    #Conversion avant de toucher au fichier original
     try:
         contenu = json.dumps(
             lecteur_racine,
@@ -13,19 +15,23 @@ def sauvegarder_json(lecteur_racine, chemin):
             indent=16
     )
 
+        #Création d'un fichier temporaire à partir du chemin prédéfinis dans la fonction d'appel
         fichier_temporaire = chemin.with_suffix(".tmp")
 
+        #Sauvegarde du nouveau lecteur dans un fichier temporaire
         fichier_temporaire.write_text(contenu, encoding="utf-8")
 
-        # Remplace l'ancien JSON seulement si tout s'est bien passé
+        #Si le fichier temporaire s'est correctement sauvegardé il remplace le fichier Json actuel
         fichier_temporaire.replace(chemin)
+
+    #Gestion des erreurs potentielles    
     except Exception as erreur:
          print(type(erreur).__name__)
          raise
          
 
 #Ajouter une imbrication au dictionnaire
-def ajout_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, contenu_res):
+def creation_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, contenu_res, car_intrd):
 
     if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
                 print("Erreur// impossible de modifier l'espace _fconfig")
@@ -40,6 +46,12 @@ def ajout_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, conte
             if nv_dict_nom in contenu_res:
                 print("Erreur// Impossible d'utiliser ce nom.")
                 continue
+            if any(contenu in nv_dict_nom for contenu in car_intrd):
+                 print(f"Erreur// Le nom ne doit pas contenir de caractères interdits  {car_intrd} ")
+                 continue
+            if nv_dict_nom == "":
+                 print("Le nom ne doit pas être vide")
+                 continue
             if nv_dict_nom == 'back':
                 print('annulé')
                 return
@@ -91,7 +103,7 @@ def ajout_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, conte
 #Creation d'une fiche + création de son dictionnaire contenant ses données de config si il n'en existe pas dans le lecteur actuel
 #lecteur_fconfig = lecteur.setdefault('_config, {})
 #lorsque l'accés à uconfig sera restreint
-def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict):
+def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict, car_intrd ):
     while True:
         if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
                 lecteur_fconfig = lecteur
@@ -113,8 +125,15 @@ def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict):
 
             print('annulé')
             break
+
         if nouvelle_fiche_nom == '':
              print("Erreur// Le nom ne peut pas être vide.")
+             continue
+        
+        if any(contenu in nouvelle_fiche_nom for contenu in car_intrd):
+             print(f'Erreur// Le nom ne doit pas contenir de caractères interdits {car_intrd} ')
+             continue
+        
         if nouvelle_fiche_nom in lecteur_fconfig:
             print("Erreur// ce nom de fiche existe déjà")
             continue
@@ -190,5 +209,18 @@ def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict):
 
         print("Modification réussie.")
         
+#Supression d'une fiche
+def suppression_fiche():
+    return
 
-        break
+#Suppression d'un dictionnaire
+def suppression_dict():
+    return
+
+#Modication des fiches
+def modif_fiche():
+     return
+
+#Modification des dictionnaires
+def modif_dict():
+     return

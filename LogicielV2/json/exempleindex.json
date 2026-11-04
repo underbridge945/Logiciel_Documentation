@@ -60,15 +60,63 @@
                 "_fconfig": {
                                 "logik": {
                                                 "description": "logik",
-                                                "link": "D:\\LogicielV2\\db\\logik.txt"
+                                                "link": "D:\\LogicielV2\\S\\commandes\\logik.txt"
+                                },
+                                "sal_ut": {
+                                                "description": "test",
+                                                "link": "D:\\LogicielV2/S//sal_ut.txt"
                                 }
                 },
                 "abcc": {
                                 "_repertoire": "abcc",
-                                "_chemindict": "S/abcc/"
+                                "_chemindict": "S/abcc/",
+                                "repertoire": "test affichage",
+                                "categorie": "test affichage",
+                                "test_in_abcc": {
+                                                "_repertoire": "test_in_abcc",
+                                                "_chemindict": "S/abcc/test_in_abcc/",
+                                                "test_in_abcc": {
+                                                                "_repertoire": "test_in_abcc",
+                                                                "_chemindict": "S/abcc/test_in_abcc/test_in_abcc/"
+                                                },
+                                                "_fconfig": {
+                                                                "te_st": {
+                                                                                "description": "ok",
+                                                                                "link": "D:\\LogicielV2/S/abcc/test_in_abcc//te_st.txt"
+                                                                }
+                                                }
+                                }
                 },
                 "_test": {
                                 "_repertoire": "_test",
                                 "_chemindict": "S/_test/"
+                },
+                "se_xe": {
+                                "_repertoire": "se_xe",
+                                "_chemindict": "S/se_xe/"
+                },
+                "test": {
+                                "_repertoire": "test",
+                                "_chemindict": "S/test/",
+                                "test": {
+                                                "_repertoire": "test",
+                                                "_chemindict": "S/test/test/"
+                                }
+                },
+                "salut/": {
+                                "_repertoire": "salut/",
+                                "_chemindict": "S/salut//"
+                },
+                "s/": {
+                                "_repertoire": "s/",
+                                "_chemindict": "S/s//"
+                },
+                "te_st": {
+                                "_repertoire": "te_st",
+                                "_chemindict": "S/te_st/"
+                },
+                "slut": {
+                                "_repertoire": "slut",
+                                "_chemindict": "S/slut/"
                 }
 }

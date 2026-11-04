@@ -2,6 +2,9 @@ from pathlib import Path
 import os
 from modules.affichage import affichage_fiches
 
+racine = Path(__file__).parent.parent.resolve()
+os.chdir(racine)
+
 #Gestion de back/exit
 def back_exit(input_,historique, lecteur,):   
 
@@ -40,14 +43,14 @@ def fiches(lecteur):
     
                 if user_choice.lower() == "back":
                     break
-                if user_choice.lower() in affichage_fiche:
+                elif user_choice.lower() in affichage_fiche:
                     link = affichage_fiche[user_choice]['link']
                     affichage_fiches(link)
                     break
+                else:
+                    print("Erreur// Aucune correspondance.")
                     
 
     elif not '_fconfig' in lecteur:
         print("Erreur// Aucune fiche disponible.")
 
-racine = Path(__file__).parent.parent.resolve()
-os.chdir(racine)
