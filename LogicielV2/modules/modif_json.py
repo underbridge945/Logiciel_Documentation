@@ -223,6 +223,7 @@ def suppression_creation_fiche():
         #Demander la modification â faire
             #modifier le nom de la fiche
                 #modifier le chemin de la fiche sur le disque et dans le dict(_link)
+                #modifier le nom de la fiche sur le disque
             #modifier le contenu de la fiche
         
     
