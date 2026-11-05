@@ -209,18 +209,72 @@ def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict, car
 
         print("Modification réussie.")
         
+        
+        
+        
+        
+#--------------------
+        
+        
+        
 #Supression d'une fiche
-def suppression_fiche():
-    return
+def suppression_creation_fiche():
+    def modif_fiche():
+        #Demander la modification â faire
+            #modifier le nom de la fiche
+                #modifier le chemin de la fiche sur le disque et dans le dict(_link)
+            #modifier le contenu de la fiche
+        
+    
+    def supression_fiche():
+        #Affichage des fiches présente dans ce dict
+        #Selection de la fiche à supprimer
+        #Confirmation du choix
+        #Suppression de la fiche dans le dict
+        #Suppression de la fiche sur le disque
+        #Supression du dossier actuelle si vide de fichiers/dossiers
+            #Supression des dossiers parents jusqu'à revenir dans un dossier parent contenant un fichier
+        
 
 #Suppression d'un dictionnaire
-def suppression_dict():
-    return
+def suppression_creation_dict():
+    def modif_dict():
+        #Demander la modification à faire
+            #Ajouter une Key/Value
+                #Entrer la key/value à ajouter
+                #Définir le contenu impossible à ajouter
+            #Supprimer une Key/Value
+                #Entrer la key/value à supprimer
+                #Définir le contenu impossible à supprimer
+            #Modifier une Key/Value existante
+                #Entrer la key/value à modifier
+                #Définir le contenu impossible à modifier
+                #Modifier la key
+                #Modifier la Value
+            #Modifier le nom du dict
+                #Modifier le chemin_dict qui pointe vers le dictionnaire peut importe le niveau d'imbrication
+                #Modifier la key/value _chemindict des fiches déjà crées dans ce dict et ses imbrications
+                #Modifier le nom des dossier sur disque pour correspondre avec son chemin équivalent dict
+    
+    def suppression_dict():
+        #Definir le cadre d'autorisation de suppression d'un divt
+        
+            #Demander la confirmation de l'utilisateur
+            
+            #Supression du dict et de ses références
 
-#Modication des fiches
-def modif_fiche():
-     return
 
-#Modification des dictionnaires
-def modif_dict():
-     return
+
+
+
+
+
+
+
+
+
+
+
+
+
+
