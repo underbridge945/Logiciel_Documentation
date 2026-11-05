@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 import json
-from modules.affichage import affichage_json, verif_fiche_in_dict, affichage_fiches
+from modules.affichage import affichage_json, verif_fiche_in_dict, affichage_fiches, affichage_ls
 from modules.navigation_json import back_exit, fiches
 from modules.modif_json import creation_dict, creation_fiche
 from modules.erreurs import dictnotfound
@@ -65,24 +65,8 @@ while True:
 
     #L'utilisateur saisit "ls".
     if user_selection == 'ls':
-            for cle, contenu in sorted(lecteur_actuel.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
-                if isinstance(contenu, dict):
-                    print(f"\n----> [{cle}]:")
-                if isinstance(contenu, str):
-                     print(f"{cle} : {contenu}")
-
-                if isinstance(contenu, dict):
-                    for sous_cle, valeur in sorted(contenu.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
-                        if isinstance(valeur, dict):
-                            print(f"--> [{sous_cle}]")
-                            
-                        if isinstance(valeur, str):
-                             print(f'{sous_cle} : {valeur}')
-                             
-
-            input('\n \nEntrée pour continuer')
-
-            continue
+        affichage_ls(lecteur_actuel)
+        continue
 
     #L'utilisateur saisit "nd".
     if user_selection == 'nd':
