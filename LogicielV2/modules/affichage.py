@@ -51,7 +51,7 @@ def affichage_fiches(chemin):
 #--------------------
 
 
-def affichage_ls():
+def affichage_ls(lecteur_actuel):
     for cle, contenu in sorted(lecteur_actuel.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
         if isinstance(contenu, dict):
             print(f"\n----> [{cle}]:")
