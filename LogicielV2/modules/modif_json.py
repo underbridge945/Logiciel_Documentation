@@ -227,6 +227,13 @@ def suppression_creation_fiche():
         
     
     def supression_fiche():
+        #Affichage des fiches présente dans ce dict
+        #Selection de la fiche à supprimer
+        #Confirmation du choix
+        #Suppression de la fiche dans le dict
+        #Suppression de la fiche sur le disque
+        #Supression du dossier actuelle si vide de fichiers/dossiers
+            #Supression des dossiers parents jusqu'à revenir dans un dossier parent contenant un fichier
         
 
 #Suppression d'un dictionnaire
