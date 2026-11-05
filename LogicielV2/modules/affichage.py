@@ -48,3 +48,25 @@ def affichage_fiches(chemin):
     else:
         dictnotfound()
 
+#--------------------
+
+
+def affichage_ls()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
