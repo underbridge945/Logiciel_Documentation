@@ -40,7 +40,7 @@ def creation_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, co
     while True:
             verif = None
             old_str = None
-                nv_dict_nom = input('Key : ').strip().lower()
+            nv_dict_nom = input('Key : ').strip().lower()
             nv_dict_nom = '_'.join(nv_dict_nom.split())
 
             if nv_dict_nom in contenu_res:
@@ -220,16 +220,41 @@ def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict, car
 #Supression d'une fiche
 def suppression_creation_fiche():
     def modif_fiche():
+        #Demander la modification â faire
+            #modifier le nom de la fiche
+                #modifier le chemin de la fiche sur le disque et dans le dict(_link)
+            #modifier le contenu de la fiche
         
     
     def supression_fiche():
+        
 
 #Suppression d'un dictionnaire
 def suppression_creation_dict():
     def modif_dict():
-        
+        #Demander la modification à faire
+            #Ajouter une Key/Value
+                #Entrer la key/value à ajouter
+                #Définir le contenu impossible à ajouter
+            #Supprimer une Key/Value
+                #Entrer la key/value à supprimer
+                #Définir le contenu impossible à supprimer
+            #Modifier une Key/Value existante
+                #Entrer la key/value à modifier
+                #Définir le contenu impossible à modifier
+                #Modifier la key
+                #Modifier la Value
+            #Modifier le nom du dict
+                #Modifier le chemin_dict qui pointe vers le dictionnaire peut importe le niveau d'imbrication
+                #Modifier la key/value _chemindict des fiches déjà crées dans ce dict et ses imbrications
+                #Modifier le nom des dossier sur disque pour correspondre avec son chemin équivalent dict
     
     def suppression_dict():
+        #Definir le cadre d'autorisation de suppression d'un divt
+        
+            #Demander la confirmation de l'utilisateur
+            
+            #Supression du dict et de ses références
 
 
 
