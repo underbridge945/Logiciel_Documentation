@@ -40,7 +40,7 @@ def creation_dict(lecteur, ancien_lecteur, lecteurracine, chemin_actuel, rtr, co
     while True:
             verif = None
             old_str = None
-            nv_dict_nom = input('Key : ').strip().lower()
+                nv_dict_nom = input('Key : ').strip().lower()
             nv_dict_nom = '_'.join(nv_dict_nom.split())
 
             if nv_dict_nom in contenu_res:
@@ -209,18 +209,40 @@ def creation_fiche(lecteur_racine, lecteur, ancien_lecteur,rtr, chemin_dict, car
 
         print("Modification réussie.")
         
+        
+        
+        
+        
+#--------------------
+        
+        
+        
 #Supression d'une fiche
-def suppression_fiche():
-    return
+def suppression_creation_fiche():
+    def modif_fiche():
+        
+    
+    def supression_fiche():
 
 #Suppression d'un dictionnaire
-def suppression_dict():
-    return
+def suppression_creation_dict():
+    def modif_dict():
+        
+    
+    def suppression_dict():
 
-#Modication des fiches
-def modif_fiche():
-     return
 
-#Modification des dictionnaires
-def modif_dict():
-     return
+
+
+
+
+
+
+
+
+
+
+
+
+
+
