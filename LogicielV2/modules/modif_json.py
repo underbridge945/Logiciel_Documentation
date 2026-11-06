@@ -237,8 +237,26 @@ def suppression_creation_fiche():
         
 
 #Suppression d'un dictionnaire
-def suppression_creation_dict():
-    def modif_dict():
+def suppression_modif_dict(lecteur_actuel):
+    
+    if ancien_lecteur and lecteur_actuel is ancien_lecteur["_fconfig"]
+        print("Erreur// Impossible de modifier ce lecteur.")
+    
+    choix = input("Suppression - supp\n Modification - modif").lower()
+    
+    if choix == "modif":
+        modif_dict(lecteur_actuel)
+        
+    if choix == "supp"
+        suppression_dict(lecteur_actuel):
+        
+    def modif_dict(lecteur_actuel):
+        choix = input("Ajouter une key/value - add\n
+                    Supprimer une key/value - supp\n
+                    Modifier une key/value - modif\n
+                    Modifier le nom du dict - modif -n\n"
+                    )
+                    
         #Demander la modification à faire
             #Ajouter une Key/Value
                 #Entrer la key/value à ajouter
