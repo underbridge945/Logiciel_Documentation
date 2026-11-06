@@ -237,7 +237,7 @@ def suppression_creation_fiche():
         
 
 #Suppression d'un dictionnaire
-def suppression_modif_dict(lecteur_actuel):
+def suppression_modif_dict(lecteur_actuel,reserve,):
     
     if ancien_lecteur and lecteur_actuel is ancien_lecteur["_fconfig"]
         print("Erreur// La modification de ce lecteur n'est pas autorisé.")
@@ -251,45 +251,81 @@ def suppression_modif_dict(lecteur_actuel):
     if choix == "supp"
         suppression_dict(lecteur_actuel):
         
-    def modif_dict(lecteur_actuel):
+    def modif_dict(lecteur_actuel, reserve):
         
         sauvegarde_lecteur_actuel = lecteur_actuel
         
                     
         #Demander la modification à faire
-        choix = input("Ajouter une key/value - add\n
-                    Supprimer une key/value - supp\n
-                    Modifier une key/value - modif\n
-                    Modifier le nom du dict - modif -n\n"
-                    :
-                    ).lower()
+        choix = input("Ajouter une key/value - add\n"
+                    "Supprimer une key/value - supp\n"
+                    "Modifier une key/value - modif\n"
+                    "Modifier le nom du dict - modif -n\n"
+                    ":"
+                    ).lower().strip()
+                    
             #Ajouter une Key/Value
             if choix == "add":
             
-            while True:
+                while True:
                 
-                new_key = input("Entrez une nomination (Exemple : "Decription :\n)"
-                if isinstance(lecteur_actuel[new_key], str) in lecteur_actuel:
-                    verif = input("Cette nomination existe déjà, voulez vous la remplacer ?\n
-                            Oui = y/o\n
-                            Non = n\n
-                            :).lower()
-                        
-                    if verif in ("y", "o"):
-                        pass
-                    if verif == "n":
-                        continue
+                    new_key = input("Entrez une nomination
+                             (Exemple : "Decription :\n").lower().strip()
+                            new_key = '_'.join(new_key.split)
+                    if isinstance(lecteur_actuel[new_key], str) in lecteur_actuel:
+                        verif_new_key_exist = input("Cette nomination existe déjà, voulez vous la remplacer ?\n"
+                                "Oui = y/o\n"
+                                "Non = n\n"
+                                :).lower().strip()
                             
-                new_value = input("Entrez le texte correspondant :\n)
-                
-                lecteur_actuel[new_key] = new_value
-                print("Succés)
-                break
+                        if verif_new_key_exist in ("y", "o"):
+                            pass
+                        if verif_new_key_exist == "n":
+                            continue
+                                
+                    new_value = input("Entrez le texte correspondant :\n)
+                    
+                    lecteur_actuel[new_key] = new_value
+                    print("Succés)
+                    break
             #Supprimer une Key/Value
             if choix == "supp":
-                content_to_delete = input("Entrez la nomination du contenu à supprimer")
-                #Entrer la key/value à supprimer
-                #Définir le contenu impossible à supprimer
+                
+                while True:
+                    content_to_delete = input("Entrez la nomination du contenu à supprimer").lower().strip()
+                    
+                    if content_to_delete in reserve:
+                        print("Supression non-autorisé")
+                        continue
+                        
+                    elif content_to_delete in lecteur_actuel:
+                        
+                        if isinstance(lecteur_actuel[content_to_delete, str):
+                        verif_delete_content = input("Confirmez la supression de cette key/value\n"
+                                "Oui = y/o\n"
+                                "Non = n\n"
+                                :).lower().strip()
+                                
+                            if verif_delete_content == "n"
+                                print("annulé")
+                                continue
+                            if verif_delete_content in ("y", "o")
+                                lecteur_actuel.pop(content_to_delete)
+                                
+                        if isinstance(lecteur_actuel[content_to_delete], dict
+                            verif_delete_content = input("Confirmez la supression de cette key/value\n"
+                                "//Avertissement//\n"
+                                "La suppression de cette nomination entrainera la suppression de toute l'imbrication qui en dépend\n"
+                                "Confirmez votre choix\n"
+                                "Oui = y/o\n"
+                                "Non = n\n"
+                                :").lower().strip()
+                                
+                            if verif_delete
+                        
+                    else:
+                    
+                    
             #Modifier une Key/Value existante
                 #Entrer la key/value à modifier
                 #Définir le contenu impossible à modifier
