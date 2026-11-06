@@ -240,7 +240,8 @@ def suppression_creation_fiche():
 def suppression_modif_dict(lecteur_actuel):
     
     if ancien_lecteur and lecteur_actuel is ancien_lecteur["_fconfig"]
-        print("Erreur// Impossible de modifier ce lecteur.")
+        print("Erreur// La modification de ce lecteur n'est pas autorisé.")
+        return
     
     choix = input("Suppression - supp\n Modification - modif").lower()
     
@@ -251,17 +252,42 @@ def suppression_modif_dict(lecteur_actuel):
         suppression_dict(lecteur_actuel):
         
     def modif_dict(lecteur_actuel):
+        
+        sauvegarde_lecteur_actuel = lecteur_actuel
+        
+                    
+        #Demander la modification à faire
         choix = input("Ajouter une key/value - add\n
                     Supprimer une key/value - supp\n
                     Modifier une key/value - modif\n
                     Modifier le nom du dict - modif -n\n"
-                    )
-                    
-        #Demander la modification à faire
+                    :
+                    ).lower()
             #Ajouter une Key/Value
-                #Entrer la key/value à ajouter
-                #Définir le contenu impossible à ajouter
+            if choix == "add":
+            
+            while True:
+                
+                new_key = input("Entrez une nomination (Exemple : "Decription :\n)"
+                if isinstance(lecteur_actuel[new_key], str) in lecteur_actuel:
+                    verif = input("Cette nomination existe déjà, voulez vous la remplacer ?\n
+                            Oui = y/o\n
+                            Non = n\n
+                            :).lower()
+                        
+                    if verif in ("y", "o"):
+                        pass
+                    if verif == "n":
+                        continue
+                            
+                new_value = input("Entrez le texte correspondant :\n)
+                
+                lecteur_actuel[new_key] = new_value
+                print("Succés)
+                break
             #Supprimer une Key/Value
+            if choix == "supp":
+                content_to_delete = input("Entrez la nomination du contenu à supprimer")
                 #Entrer la key/value à supprimer
                 #Définir le contenu impossible à supprimer
             #Modifier une Key/Value existante
