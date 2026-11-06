@@ -94,14 +94,13 @@ while True:
             continue
 
     #L'utilisateur saisit un lecteur vers lequel naviguer.
-    
-    #Restriction de l'entrée dans _fcconfig
-    elif user_selection == "_fconfig":
-        print("Accès refusé")
-        continue
 
     #Vérification de la présence du lecteur selectionné dans les lecteurs naviguables.
     elif user_selection in lecteur_actuel and isinstance(lecteur_actuel[user_selection], dict):
+            #Restriction de l'entrée dans _fcconfig
+            if user_selection == "_fconfig":
+            print("Accès refusé")
+            continue
             #Le lecteur actuel est transféré vers dans ancien_lecteur avant le changement de lecteur.
             ancien_lecteur = lecteur_actuel
             #Le lecteur actuel est répertorié dans l'historique avant la changement de lecteur.
