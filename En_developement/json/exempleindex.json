@@ -1,0 +1,130 @@
+{
+                "_repertoire": "S",
+                "_chemindict": "S/",
+                "commandes": {
+                                "_repertoire": "commandes",
+                                "_chemindict": "S/commandes/",
+                                "commande1": {
+                                                "_repertoire": "commande1",
+                                                "_chemindict": "S/commandes/commande1/",
+                                                "description": {
+                                                                "_repertoire": "description",
+                                                                "_chemindict": "S/commandes/commande1/description/"
+                                                },
+                                                "categorie": {
+                                                                "_repertoire": "categorie",
+                                                                "_chemindict": "S/commandes/commande1/categorie/"
+                                                },
+                                                "_fconfig": {
+                                                                "fiche1": {
+                                                                                "link": "D:/LogicielV2/db/exemplefiche.txt",
+                                                                                "description": "this one"
+                                                                },
+                                                                "fiche2": {
+                                                                                "link": "exemple",
+                                                                                "description": "description"
+                                                                },
+                                                                "test_3": {
+                                                                                "description": "tet",
+                                                                                "link": "D:\\LogicielV2\\S\\commandes\\commande1\\test_3.txt"
+                                                                },
+                                                                "test": {
+                                                                                "description": "test",
+                                                                                "link": "D:\\LogicielV2\\S\\commandes\\commande1\\test.txt"
+                                                                }
+                                                },
+                                                "nv_dict": {
+                                                                "repertoire": "nv_dict",
+                                                                "_chemindict": "S/commandes/commande1/nv_dict/"
+                                                },
+                                                "test": {
+                                                                "_repertoire": "test",
+                                                                "_chemindict": "S/commandes/commande1/test/"
+                                                },
+                                                "\"c:\\program_files\\python313\\python.exe\"_d:/logicielv2/test.py": {
+                                                                "_repertoire": "\"c:\\program_files\\python313\\python.exe\"_d:/logicielv2/test.py",
+                                                                "_chemindict": "S/commandes/commande1/\"c:\\program_files\\python313\\python.exe\"_d:/logicielv2/test.py/"
+                                                }
+                                },
+                                "_fconfig": {
+                                                "test": {
+                                                                "description": "test",
+                                                                "link": "D:\\LogicielV2\\S\\commandes\\test.txt"
+                                                },
+                                                "logik": {
+                                                                "description": "logik",
+                                                                "link": "D:\\LogicielV2\\S\\commandes\\logik.txt"
+                                                }
+                                }
+                },
+                "_fconfig": {
+                                "logik": {
+                                                "description": "logik",
+                                                "link": "D:\\LogicielV2\\S\\commandes\\logik.txt"
+                                },
+                                "sal_ut": {
+                                                "description": "test",
+                                                "link": "D:\\LogicielV2/S//sal_ut.txt"
+                                }
+                },
+                "abcc": {
+                                "_repertoire": "abcc",
+                                "_chemindict": "S/abcc/",
+                                "repertoire": "test affichage",
+                                "categorie": "test affichage",
+                                "test_in_abcc": {
+                                                "_repertoire": "test_in_abcc",
+                                                "_chemindict": "S/abcc/test_in_abcc/",
+                                                "test_in_abcc": {
+                                                                "_repertoire": "test_in_abcc",
+                                                                "_chemindict": "S/abcc/test_in_abcc/test_in_abcc/"
+                                                },
+                                                "_fconfig": {
+                                                                "te_st": {
+                                                                                "description": "ok",
+                                                                                "link": "D:\\LogicielV2/S/abcc/test_in_abcc//te_st.txt"
+                                                                }
+                                                }
+                                }
+                },
+                "_test": {
+                                "_repertoire": "_test",
+                                "_chemindict": "S/_test/"
+                },
+                "se_xe": {
+                                "_repertoire": "se_xe",
+                                "_chemindict": "S/se_xe/"
+                },
+                "test": {
+                                "_repertoire": "test",
+                                "_chemindict": "S/test/",
+                                "test": {
+                                                "_repertoire": "test",
+                                                "_chemindict": "S/test/test/"
+                                }
+                },
+                "salut/": {
+                                "_repertoire": "salut/",
+                                "_chemindict": "S/salut//"
+                },
+                "s/": {
+                                "_repertoire": "s/",
+                                "_chemindict": "S/s//"
+                },
+                "te_st": {
+                                "_repertoire": "te_st",
+                                "_chemindict": "S/te_st/"
+                },
+                "slut": {
+                                "_repertoire": "slut",
+                                "_chemindict": "S/slut/"
+                },
+                "okk": {
+                                "_repertoire": "okk",
+                                "_chemindict": "S/okk/"
+                },
+                "fconfig": {
+                                "_repertoire": "fconfig",
+                                "_chemindict": "S/fconfig/"
+                }
+}
