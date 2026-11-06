@@ -14,7 +14,8 @@ commandes_reserves = {
                     'nf': "Créer une fiche",
                     'nd': "créer un nouveau dictionnaire", 
                     'ls': "Affiches le contenu du lecteur actuel, et le contenu de ses redirections" , 
-                    'exit' : "Retour en arrière",
+                    'back' : "Retour en arrière",
+                    'exit' : Quitter le programme,
                     'f' : "Afficher les fiches disponibles"}
 
 #Conversion du dictionnaire en liste pour qu'il soit utilisable en concaténation avec les autres listes.
@@ -26,7 +27,7 @@ def key_cmd_rsvr(dict):
 
 key_cmd_rsv=key_cmd_rsvr(commandes_reserves)
           
-contenu_reserve = (key_cmd_rsv + repertoires_reserves + caracteres_interdits)
+contenu_reserve = (key_cmd_rsv + repertoires_reserves)
 
 #Redéfinition du répertoire de travail.
 RTR = Path(__file__).parent.resolve()
