@@ -1,4 +1,5 @@
-        
+import shutil
+from pathlib import Path
         
         
 #Supression d'une fiche
@@ -34,11 +35,12 @@ def suppression_modif_dict(lecteur_actuel, ancien_lecteur):
         modif_dict(lecteur_actuel)
 
         
-def modif_dict(lecteur_actuel, repertoire_reserve):
+def modif_dict(rtr, lecteur_actuel, lecteur_racine, repertoire_reserve):
         
-        sauvegarde_lecteur_actuel = lecteur_actuel
+    sauvegarde_lecteur_actuel = lecteur_actuel
         
-                    
+    while True:
+
         #Demander la modification à faire
         choix = input("Ajouter une key/value (str) - add\n"
                     "Supprimer une key/value (str) - supp\n"
@@ -46,6 +48,9 @@ def modif_dict(lecteur_actuel, repertoire_reserve):
                     "Modifier le nom du dict - modif -n\n"
                     ":"
                     ).lower().strip()
+
+        if choix == "back":
+            break
                     
             #Ajouter une Key/Value
         if choix == "add":
@@ -58,6 +63,9 @@ def modif_dict(lecteur_actuel, repertoire_reserve):
                             "Exemple : 'Decription' :\n"
                             ).lower().strip()
                 new_key = '_'.join(new_key.split())
+
+                if new_key == "back":
+                    break
 
                 if not new_key:
                      print("La nomination ne peut pas être vide.")
@@ -95,39 +103,97 @@ def modif_dict(lecteur_actuel, repertoire_reserve):
             #Supprimer une Key/Value
         if choix == "supp":
                 
-                while True:
-                    content_to_delete = input("Entrez la nomination du contenu à supprimer").lower().strip()
+            while True:
                     
-                    if content_to_delete in reserve:
+                    content_to_delete = input("Entrez la nomination du contenu à supprimer").lower().strip()
+
+                    if content_to_delete == "back":
+                        break
+                    
+                    if content_to_delete in repertoire_reserve :
                         print("Supression non-autorisé")
                         continue
                         
                     elif content_to_delete in lecteur_actuel:
-                        
-                        if isinstance(lecteur_actuel[content_to_delete], str):
-                            verif_delete_content = input("Confirmez la supression de cette key/value\n"
-                                "Oui = y/o\n"
-                                "Non = n\n"
-                                ":").lower().strip()
-                                
-                            if verif_delete_content == "n":
-                                print("annulé")
-                                continue
-                            if verif_delete_content in ("y", "o"):
-                                lecteur_actuel.pop(content_to_delete)
-                                
-                        if isinstance(lecteur_actuel[content_to_delete], dict):
-                            verif_delete_content = input("Confirmez la supression de cette key/value\n"
-                                "//Avertissement//\n"
-                                "La suppression de cette nomination entrainera la suppression de toute l'imbrication qui en dépend\n"
-                                "Confirmez votre choix\n"
-                                "Oui = y/o\n"
-                                "Non = n\n"
-                                ":"                               ).lower().strip()
-                                
-                            if verif_delete:
-                        
+
+                        while True:
+
+                            if isinstance(lecteur_actuel[content_to_delete], str):
+                                verif_delete_content = input("Confirmez la supression de cette key/value\n"
+                                    "Oui = y/o\n"
+                                    "Non = n\n"
+                                    ":").lower().strip()
+                                    
+                                if verif_delete_content == "n":
+                                    print("annulé")
+                                    break
+                                if verif_delete_content in ("y", "o"):
+                                    lecteur_actuel.pop(content_to_delete)
+                                    print("Succés")
+                                    break
+                                else:
+                                    print("Saisie inccorecte.")
+                                    continue
+                                    
+                            if isinstance(lecteur_actuel[content_to_delete], dict):
+                                verif_delete_content = input("Confirmez la supression de cette key/value\n"
+                                    "//Avertissement//\n"
+                                    "La suppression de cette nomination entrainera la suppression de toute l'imbrication qui en dépend\n"
+                                    "Confirmez votre choix\n"
+                                    "Oui = y/o\n"
+                                    "Non = n\n"
+                                    ":"                               ).lower().strip()
+
+                                if verif_delete_content == "n":
+                                    print("annulé")
+                                    break
+
+                                if verif_delete_content in ("y", "o"):
+
+                                    chemin_file__to_delete = Path(lecteur_actuel[content_to_delete]["_chemindict"]).resolve()
+                                    chemin_parent = Path(lecteur_actuel['_chemindict']).resolve()
+                                    chemin_cible = (chemin_parent / content_to_delete).resolve()
+                                    racine_autorise = Path(Path(rtr)/"S").resolve()
+
+                                    if (
+                                    content_to_delete == chemin_file__to_delete.name
+                                    and chemin_cible.parent == chemin_parent
+                                    and chemin_parent.is_relative_to(racine_autorise)
+                                    and chemin_parent.is_dir()
+                                    and chemin_file__to_delete == chemin_cible
+                                    and chemin_file__to_delete.is_dir()
+                                    and chemin_file__to_delete.is_relative_to(racine_autorise)
+                                    and chemin_file__to_delete != racine_autorise
+                                    ):
+                                        
+                                        try:
+                                            shutil.rmtree(chemin_file__to_delete)
+
+                                        except Exception as erreur:
+                                            print(f"La suppression a échouée. {erreur}")
+                                            break
+
+                                        lecteur_actuel.pop(content_to_delete)
+
+                                        try:
+                                            sauvegarder_json(lecteur_racine, "json/exempleindex.json")
+                                        except Exception:
+                                            break
+
+                                        print("Succés")
+                                        break
+
+                                    else:
+                                        print("Un problème est survenue.")
+                                        break
+
+                                else:
+                                    print("Saisie incorrecte.")
+                                    continue
+                                 
                     else:
+                         #dicnotfound
+                         continue
                     
                     
             #Modifier une Key/Value existante
