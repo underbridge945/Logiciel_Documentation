@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from modules_dev.affichage_dev import affichage_json, verif_fiche_in_dict, affichage_fiches, affichage_ls
 from modules_dev.navigation_json_dev import back_exit, fiches
-from modules_dev.modif_json_dev import creation_dict, creation_fiche
+from modules_dev.modif_json_dev import creation_dict, creation_fiche, modif_dict
 from modules_dev.erreurs_dev import dictnotfound
 
 
@@ -16,7 +16,9 @@ commandes_reserves = {
                     'ls': "Affiches le contenu du lecteur actuel, et le contenu de ses redirections" , 
                     'back' : "Retour en arrière",
                     'exit' : "Quitter le programme",
-                    'f' : "Afficher les fiches disponibles"}
+                    'f' : "Afficher les fiches disponibles",
+                    'modif' : 'modifier un dictionnaire'
+                    }
 
 #Conversion du dictionnaire en liste pour qu'il soit utilisable en concaténation avec les autres listes.
 def key_cmd_rsvr(dict):
@@ -37,9 +39,10 @@ print(os.getcwd())
 #initialisation de l'historique et de la variable ancien_lecteur.
 historique = []
 ancien_lecteur = None
+chemin_lecteurjson = Path(RTR/"json"/"exempleindex.json")
 
 #Ouverture du dictionnaire de navigation
-with open(RTR/"json"/"exempleindex.json", 'r', encoding='utf-8') as f:
+with open(RTR/chemin_lecteurjson, 'r', encoding='utf-8') as f:
     lecteurjson = json.load(f)
 
     #Définition du lecteur de naviation.
@@ -65,22 +68,26 @@ while True:
         continue
 
     #L'utilisateur saisit "ls".
-    if user_selection == 'ls':
+    elif user_selection == 'ls':
         affichage_ls(lecteur_actuel)
         continue
 
     #L'utilisateur saisit "nd".
-    if user_selection == 'nd':
-         creation_dict(lecteur_actuel, ancien_lecteur, lecteurjson, chemin_dict, RTR, contenu_reserve, caracteres_interdits )
+    elif user_selection == 'nd':
+         creation_dict(lecteur_actuel, ancien_lecteur, lecteurjson, chemin_dict, chemin_lecteurjson, contenu_reserve, caracteres_interdits )
          continue
 
     #L'utilisateur saisit "nf".
-    if user_selection == 'nf':
-        creation_fiche(lecteurjson,lecteur_actuel,ancien_lecteur, RTR, chemin_dict, caracteres_interdits)
+    elif user_selection == 'nf':
+        creation_fiche(lecteurjson,lecteur_actuel,ancien_lecteur, RTR, chemin_dict, caracteres_interdits, chemin_lecteurjson)
         continue
 
+    elif user_selection == 'modif':
+         modif_dict(RTR, chemin_lecteurjson, lecteur_actuel, lecteurjson, repertoires_reserves, caracteres_interdits, chemin_dict)
+         
+         
     #L'utilisateur saisit back ou exit.
-    if user_selection in ('exit', 'back'):
+    elif user_selection in ('exit', 'back'):
         if user_selection == 'back' and not historique:
             print("Erreur// Retour en arrière impossible.")
             continue
