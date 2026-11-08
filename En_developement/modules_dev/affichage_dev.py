@@ -1,12 +1,21 @@
 from pathlib import Path
-from modules_dev.erreurs_dev import dictnotfound
+from modules_dev.erreurs_dev import GAE
 import os
 
 racine = Path(__file__).parent.parent.resolve()
 os.chdir(racine)
 
+def affichage_cmd(cmd):
+
+    print("\n"
+        "Commandes du Programmes:\n")
+    for x, z in cmd.items():
+        print(f"{x} : {z}")
+    print("\n")
+
 #Affichage de lecteur
-def affichage_json(lecteur, chemindict):
+def affichage_json(lecteur,
+                    chemindict):
 
     #Définition du format d'affichage
     print(f'--------------------------------------------------------------------------------------------------\n{chemindict}\n-')
@@ -20,12 +29,13 @@ def affichage_json(lecteur, chemindict):
         if not isinstance(value, dict):
             if not key.startswith('_'):
                 print(f'\n{key.capitalize()} : {value}')
+    print("\n")
 
 #Vérification de la présence de fiches dans le lecteur actuel
 def verif_fiche_in_dict(lecteur):
 
     if '_fconfig' in lecteur:
-        print('\nPrésence de fiche(s) détéctée(s), "f" pour les afficher.')
+        print('Présence de fiche(s) détéctée(s), "f" pour les afficher.')
         
 #Affichage des fiches
 def affichage_fiches(chemin):
@@ -46,12 +56,14 @@ def affichage_fiches(chemin):
 
     #Erreur si le fichier n'existe pas
     else:
-        dictnotfound()
+        GAE(erreur_a_afficher= "dictnotfound")
 
 #--------------------
 
 
 def affichage_ls(lecteur_actuel):
+
+    print("\n")
     for cle, contenu in sorted(lecteur_actuel.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
         if isinstance(contenu, dict):
             print(f"\n----> [{cle}]:")

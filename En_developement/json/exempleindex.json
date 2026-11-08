@@ -1,4 +1,26 @@
 {
                 "_repertoire": "S",
-                "_chemindict": "S/"
+                "_chemindict": "S/",
+                "_fconfig": {
+                                "ok": {
+                                                "description": "ok",
+                                                "link": "D:\\LogicielV2\\En_developement\\S\\ok.txt"
+                                },
+                                "sexe": {
+                                                "description": "sexe",
+                                                "link": "D:\\LogicielV2\\En_developement\\S\\sexe.txt"
+                                }
+                },
+                "ok": {
+                                "_repertoire": "ok",
+                                "_chemindict": "S/ok/"
+                },
+                "test": {
+                                "_repertoire": "test",
+                                "_chemindict": "S/test/"
+                },
+                "jh": {
+                                "_repertoire": "jh",
+                                "_chemindict": "S/jh/"
+                }
 }

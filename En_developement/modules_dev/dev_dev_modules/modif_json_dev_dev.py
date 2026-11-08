@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
-        
+from modules_dev. modif_json_dev import sauvegarder_json
+from modules_dev.affichage_dev import affichage_json
         
 #Supression d'une fiche
 def suppression_creation_fiche():
@@ -35,7 +36,7 @@ def suppression_modif_dict(lecteur_actuel, ancien_lecteur):
         modif_dict(lecteur_actuel)
 
         
-def modif_dict(rtr, lecteur_actuel, lecteur_racine, repertoire_reserve):
+def modif_dict(rtr, chemin_json , lecteur_actuel, lecteur_racine, repertoire_reserve, car_int, chemin_dict):
         
     sauvegarde_lecteur_actuel = lecteur_actuel
         
@@ -52,7 +53,6 @@ def modif_dict(rtr, lecteur_actuel, lecteur_racine, repertoire_reserve):
         if choix == "back":
             break
                     
-            #Ajouter une Key/Value
         if choix == "add":
 
             while True:
@@ -205,7 +205,115 @@ def modif_dict(rtr, lecteur_actuel, lecteur_racine, repertoire_reserve):
                 #Modifier le chemin_dict qui pointe vers le dictionnaire peut importe le niveau d'imbrication
                 #Modifier la key/value _chemindict des fiches déjà crées dans ce dict et ses imbrications
                 #Modifier le nom des dossier sur disque pour correspondre avec son chemin équivalent dict
-    
+        if choix == "modif":
+            while True:
+
+                verif_new_key_exist = None
+
+                affichage_json(lecteur_actuel, chemin_dict)
+
+                content_to_modif = input("Entrez la nomination du contenu à modifier : ").lower().strip()
+                content_to_modif = '_'.join(content_to_modif.split())
+
+                if content_to_modif == "back":
+                    print("annulé")
+                    break
+
+                if content_to_modif not in lecteur_actuel:
+                    print("Aucune correspondance")
+                    continue
+
+                if content_to_modif in lecteur_actuel:
+
+                    if isinstance(lecteur_actuel[content_to_modif], dict):
+                        print('Impossible de modifier le contenu de cette nomination')
+                        continue
+
+                    if isinstance(lecteur_actuel[content_to_modif], str):
+
+                        while True:
+
+                            new_key = input("Entrez une nomination"
+                                        "Exemple : 'Decription' :\n"
+                                        ).lower().strip()                           
+                            new_key = '_'.join(new_key.split())
+
+                            if new_key == "back":
+                                print("annulé\n")
+                                break
+
+                            if not new_key:
+                                new_key = content_to_modif
+                                break
+
+                            if any(caractere in new_key for caractere in car_int):
+                                print("Présence de caractères interdits\n")
+                                continue
+            
+                            if new_key in repertoire_reserve:
+                                print("Impossible d'utiliser cette nomination.\n")
+                                continue
+
+
+                            if (new_key in lecteur_actuel
+                            and isinstance(lecteur_actuel[new_key], str)
+                            and new_key != content_to_modif
+                            ):
+                            
+                                while verif_new_key_exist not in ("y", "n", "o"):
+                                    verif_new_key_exist = input("Cette nomination existe déjà, voulez vous la remplacer ?\n"
+                                        "Oui = y/o\n"
+                                        "Non = n\n"
+                                        ": ").lower().strip()
+                                    
+                                    if verif_new_key_exist not in ('y', 'n', 'o'):
+                                        print("Merci d'entrer une saisie valide.\n")
+
+                            if (new_key in lecteur_actuel
+                            and isinstance(lecteur_actuel[new_key], dict)
+                            and new_key != content_to_modif
+                            ):
+                                print('Cette nomination existe déjà et pointe vers un dictionnaire, impossible de la remplacer.\n')
+                                continue
+
+                            if verif_new_key_exist == "n":
+                                continue
+
+                            else:
+                                break
+
+                        if new_key == 'back':
+                            continue
+
+                        new_value = input("Entrez le texte correspondant")
+
+                        if not new_value:
+                            new_value = lecteur_actuel[content_to_modif]
+
+                        try:
+                            lecteur_actuel.pop(content_to_modif)
+                            lecteur_actuel[new_key] = new_value
+
+                            sauvegarder_json(lecteur_racine, chemin_json)
+
+                        except Exception:
+                            break
+
+
+
+                        
+
+                        
+
+                        
+
+
+
+
+
+
+                
+            
 def suppression_dict():
 
         #Definir le cadre d'autorisation de suppression d'un divt
