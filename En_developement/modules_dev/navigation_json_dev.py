@@ -1,10 +1,8 @@
 from pathlib import Path
-import os
 from modules_dev.affichage_dev import affichage_fiches
 from modules_dev.erreurs_dev import GAE
 
-racine = Path(__file__).parent.parent.resolve()
-os.chdir(racine)
+
 
 def nwip(message):
 
@@ -34,13 +32,13 @@ def nwip(message):
          
 
 #Gestion de back/exit pour le tronc pincipal
-def back_exit(input_,historique, lecteur,):   
+def back_exit(input_,historique, lecteur, chemin_dict):   
 
     if input_ == 'back':
         if historique:
-            nv_lecteur = historique.pop()
+            nv_lecteur, nv_chemin = historique.pop()
 
-            return nv_lecteur
+            return nv_lecteur, nv_chemin
 
     if input_ == 'exit':
         while True:
@@ -52,7 +50,7 @@ def back_exit(input_,historique, lecteur,):
                 print("Ciao le sang")
                 raise SystemExit(0)
             elif user_input == "n":
-                return lecteur
+                return lecteur, chemin_dict
 
 #Consultation des fiches
 def lecture_fiches(lecteur):
@@ -60,20 +58,22 @@ def lecture_fiches(lecteur):
     if '_fconfig' in lecteur:
             while True:
                 print("\ndes fiches sont disponibles, laquelle consulter ? ")
-                affichage_fiche = lecteur['_fconfig']
+                lecteur_fconfig = lecteur['_fconfig']
     
-                for x in affichage_fiche:
-                    print('\n')
-                    print(x)
-                    print(f'Description : {affichage_fiche[x]['description']}')
+                for x in lecteur_fconfig:
+                    if isinstance(lecteur_fconfig[x], dict):
+                        print('\n')
+                        print(x)
+                        print(f'Description : {lecteur_fconfig[x]['description']}')
     
                 user_choice = nwip("\nEntrez le nom d'une fiche\nback/\n: ").strip().lower().replace(' ','_')
     
                 if user_choice == "///84ck*987_765_kj89kj76--9kj*": break
 
-                elif user_choice.lower() in affichage_fiche:
-                    link = affichage_fiche[user_choice]['link']
+                elif user_choice.lower() in lecteur_fconfig:
+                    link = lecteur_fconfig[user_choice]['link']
                     affichage_fiches(link)
+                    nwip("Entré pour continuer")
                     break
                 else:
                     GAE(erreur_a_afficher= "dictnotfound")
@@ -86,24 +86,29 @@ def navigation_inter_dict(user_selection,
                                ancien_lecteur,  
                                 lecteur_actuel,
                                  historique,
-                                  chemin_dict):
+                                  chemin_dict,
+                                   ancien_chemin_dict,
+                                    repertoire_actuel):
         
         if user_selection in lecteur_actuel and isinstance(lecteur_actuel[user_selection], dict):
             
             if user_selection == "_fconfig":
                 print("Accès refusé")
-                return lecteur_actuel, ancien_lecteur, chemin_dict
-            #Le lecteur actuel est transféré dans ancien_lecteur avant le changement de lecteur.
+                return lecteur_actuel, ancien_lecteur, chemin_dict, ancien_chemin_dict, repertoire_actuel
+            
             ancien_lecteur = lecteur_actuel
-            #Le lecteur actuel est répertorié dans l'historique avant la changement de lecteur.
-            historique.append(lecteur_actuel)
-            #Définition du nouveau lecteur de navigation.
-            lecteur_actuel = lecteur_actuel[user_selection]
-            #Définition du nouveau chemin de dictionnaire après vérification d'un chemin.
-            if  "_chemindict" in lecteur_actuel:
-                chemin_dict = f'{lecteur_actuel['_chemindict']}'
-            return lecteur_actuel, ancien_lecteur, chemin_dict
+            ancien_chemin_dict = chemin_dict
+            historique.append((lecteur_actuel, chemin_dict))
+            nouveau_lecteur = lecteur_actuel[user_selection]
+            nouveau_repertoire = nouveau_lecteur["_repertoire"]
+            chemin_dict = Path(ancien_chemin_dict / nouveau_repertoire)
+            
+            return (nouveau_lecteur,
+                     ancien_lecteur,
+                       chemin_dict,
+                         ancien_chemin_dict,
+                           nouveau_repertoire)
 
         else:
-            return lecteur_actuel, ancien_lecteur, chemin_dict
-
+            GAE(erreur_a_afficher= "dictnotfound")
+            return lecteur_actuel, ancien_lecteur, chemin_dict, ancien_chemin_dict, repertoire_actuel

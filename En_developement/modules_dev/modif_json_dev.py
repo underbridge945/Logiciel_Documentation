@@ -8,11 +8,13 @@ from copy import deepcopy
 
 
 def sauvegarde_lecteur(lecteur_actuel):
+
     sauvegarde = deepcopy(lecteur_actuel)
     return sauvegarde
 
 def rollback_sauvegarde_lecteur(sauvegarde,
                                  lecteur_actuel):
+    
     lecteur_actuel.clear()
     lecteur_actuel.update(sauvegarde)
 
@@ -95,7 +97,7 @@ def creation_dict(lecteur,
             if nv_dict_nom in lecteur and isinstance(lecteur[nv_dict_nom], str):
                 while True:
                     
-                        verif = nwip('Attention, cette nom pointe déjà un contenu str, poursuivre ?\nNon = N\nOui = Y/O ').strip().lower()
+                        verif = nwip('Attention, cette nom pointe déjà un contenu str, poursuivre ?\nNon = N\nOui = Y/O\n: ').strip().lower()
                         if verif in ('y', 'o'):
                             break
 
@@ -112,24 +114,8 @@ def creation_dict(lecteur,
                  continue
             else:
                 break
-    
 
-    try:
-        
-        nvrepertoire = nv_dict_nom
-        nvchemin = chemin_actuel + nv_dict_nom +('/')
-        lecteur[nv_dict_nom] = {'_repertoire' : nvrepertoire, '_chemindict' : (nvchemin)}
-
-        sauvegarder_json(save,
-                          lecteur,
-                            lecteurracine,
-                              chemin_json
-                              )
-
-    except Exception as erreur:
-        return
-
-    chemin_disque_new_dict = Path(nvchemin)
+    chemin_disque_new_dict = Path(chemin_actuel / nv_dict_nom)
 
     try:
 
@@ -138,6 +124,25 @@ def creation_dict(lecteur,
     except Exception as erreur:
          GAE(erreur_a_afficher= "echec_sauvegarde_disque", if_as_erreur= erreur)
          return
+
+    try:
+        
+        lecteur[nv_dict_nom] = {'_repertoire' : nv_dict_nom}
+
+        sauvegarder_json(save,
+                          lecteur,
+                            lecteurracine,
+                              chemin_json
+                              )
+
+    except Exception as erreur:
+
+        try: 
+            chemin_disque_new_dict.unlink()
+        
+        except Exception as erreur:
+            GAE(erreur_a_afficher= "echec_sauvegarde_disque", if_as_erreur= erreur)
+        return
 
 
 
@@ -161,12 +166,11 @@ def creation_fiche(lecteur_racine,
   
     while True:
 
-        if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
-                lecteur_fconfig = lecteur
-        elif '_fconfig' not in lecteur:
-                lecteur_fconfig = lecteur['_fconfig'] = {}
+        if '_fconfig' not in lecteur:
+            lecteur_fconfig = lecteur['_fconfig'] = {}
+
         else: 
-                lecteur_fconfig = lecteur['_fconfig']
+            lecteur_fconfig = lecteur['_fconfig']
 
 
         nouvelle_fiche_nom = nwip("Nommez la fiche : ").lower().strip()
@@ -175,11 +179,8 @@ def creation_fiche(lecteur_racine,
         if nouvelle_fiche_nom == "///84ck*987_765_kj89kj76--9kj*":
 
             if not lecteur_fconfig:
-                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
-                    ancien_lecteur.pop('_fconfig', None)
+                lecteur.pop('_fconfig', None)
 
-                else:
-                    lecteur.pop('_fconfig', None)
             break
 
         if nouvelle_fiche_nom == '':
@@ -201,39 +202,44 @@ def creation_fiche(lecteur_racine,
         nouvelle_fiche_description = nwip("Ajoutez une description : ").lower().strip()
 
         if nouvelle_fiche_description == "///84ck*987_765_kj89kj76--9kj*":
+
             if not lecteur_fconfig:
-                if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
-                    ancien_lecteur.pop('_fconfig', None)
-                else:
-                    lecteur.pop('_fconfig', None)
+                lecteur.pop('_fconfig', None)
+
             break
 
         nouvelle_fiche_filename=(f"{nouvelle_fiche_nom}.txt")
-        nouvelle_fiche_link= Path(rtr) / chemin_dict / nouvelle_fiche_filename
+        nouvelle_fiche_link= chemin_dict / nouvelle_fiche_filename
 
-        chemin_fiche = Path(nouvelle_fiche_link)
 
         try:
             
-            chemin_fiche.parent.mkdir(parents=True, exist_ok=True)
-            
-            chemin_fiche.touch(exist_ok=False)
+            nouvelle_fiche_link.parent.mkdir(parents=True, exist_ok=True)
+            nouvelle_fiche_link.touch(exist_ok=False)
 
         except FileExistsError:
             GAE(erreur_a_afficher= "fichier_existant_disque")
+
             if not lecteur_fconfig:
+
                 if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
                     ancien_lecteur.pop('_fconfig', None)
+
                 else:
                     lecteur.pop('_fconfig', None)
+
             continue
                  
         except Exception as erreur:
+
             if not lecteur_fconfig:
+
                 if ancien_lecteur is not None and lecteur is ancien_lecteur.get('_fconfig'):
                     ancien_lecteur.pop('_fconfig', None)
+
                 else:
                     lecteur.pop('_fconfig', None)
+
             GAE(erreur_a_afficher= "echec_sauvegarde_disque", if_as_erreur= erreur)
             print('Echec de creation de la fiche')
             continue
@@ -253,7 +259,7 @@ def creation_fiche(lecteur_racine,
                 )
 
         except Exception as erreur:
-            chemin_fiche.unlink(missing_ok=True)
+            nouvelle_fiche_link.unlink(missing_ok=True)
             print(f"Échec de la création fiche\n")
             continue
 
@@ -268,9 +274,10 @@ def modif_dict(rtr,
                       repertoire_reserve,
                         car_int,
                           chemin_dict,
-                            ancien_lecteur):
+                            ancien_lecteur,
+                             contenu_res):
 
-    if ancien_lecteur and lecteur_actuel is ancien_lecteur["_fconfig"]:
+    if lecteur_actuel["_repertoire"] in repertoire_reserve:
         GAE(erreur_a_afficher= "modif_secure_repertory")
         return
 
@@ -278,6 +285,7 @@ def modif_dict(rtr,
 
         commandes = {
             "Ajouter une key/value (str)" : "add",
+            "Ajouter un idctionnaire" : "nd",
                     "Modifier une nomination (str)" : "modif",
                     "Modifier le nom du dict" : "modif -n",
                     "Supprimer une nomination" : "supp",
@@ -290,8 +298,7 @@ def modif_dict(rtr,
         print("\n")
         
         #Demander la modification à faire
-        choix = nwip("Saisir une commande \n: "
-                    ).lower().strip()
+        choix = nwip("Saisir une commande : ").lower().strip()
 
         if choix == "///84ck*987_765_kj89kj76--9kj*": return
                     
@@ -308,8 +315,7 @@ def modif_dict(rtr,
 
                 verif_new_key_exist = None
 
-                new_key = nwip("Entrez une nomination / "
-                            "Exemple : 'Decription' : "
+                new_key = nwip("Entrez une nomination : "
                             ).lower().strip()
                 if new_key == "///84ck*987_765_kj89kj76--9kj*": break
                 new_key = '_'.join(new_key.split())
@@ -389,7 +395,6 @@ def modif_dict(rtr,
                                     ": ").lower().strip()
                                     
                                 if verif_delete_content == "n":
-                                    print("annulé\n")
                                     break
 
                                 if verif_delete_content in ("y", "o"):
@@ -423,8 +428,8 @@ def modif_dict(rtr,
 
                                 if verif_delete_content in ("y", "o"):
 
-                                    chemin_file__to_delete = Path(lecteur_actuel[content_to_delete]["_chemindict"]).resolve()
-                                    chemin_parent = Path(lecteur_actuel['_chemindict']).resolve()
+                                    chemin_file__to_delete = ( chemin_dict / content_to_delete ).resolve()
+                                    chemin_parent = chemin_dict.resolve()
                                     chemin_cible = (chemin_parent / content_to_delete).resolve()
                                     racine_autorise = Path(Path(rtr)/"S").resolve()
 
@@ -438,7 +443,14 @@ def modif_dict(rtr,
                                     and chemin_file__to_delete.is_relative_to(racine_autorise)
                                     and chemin_file__to_delete != racine_autorise
                                     ):
-                                        
+
+                                        try:
+                                            lecteur_actuel.pop(content_to_delete)
+                                            sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
+
+                                        except Exception:
+                                            break     
+
                                         try:
                                             shutil.rmtree(chemin_file__to_delete)
 
@@ -447,12 +459,6 @@ def modif_dict(rtr,
                                             print(f"La suppression a échouée.")
                                             break
 
-                                        try:
-                                            lecteur_actuel.pop(content_to_delete)
-                                            sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
-
-                                        except Exception:
-                                            break
 
                                         print("Succés\n")
                                         break
@@ -470,6 +476,8 @@ def modif_dict(rtr,
                          continue
 
         elif choix == "modif":
+
+                    verif_new_key_exist = None
                     
                     while True:
 
@@ -499,8 +507,7 @@ def modif_dict(rtr,
         
                                 while True:
         
-                                    new_key = nwip("Entrez une nomination "
-                                                "Exemple : 'Decription'\n: "
+                                    new_key = nwip("Entrez une nomination : "
                                                 ).lower().strip()                           
                                     new_key = '_'.join(new_key.split())
         
@@ -546,7 +553,7 @@ def modif_dict(rtr,
                                     if verif_new_key_exist == "n":
                                         continue
         
-                                    new_value = nwip("Entrez le texte correspondant\n: ")
+                                    new_value = nwip("Entrez le texte correspondant : ")
                                     if new_value == "///84ck*987_765_kj89kj76--9kj*": break
             
                                     if not new_value:
@@ -565,6 +572,72 @@ def modif_dict(rtr,
 
                                     print("succés")
                                     break
+
+        elif choix == "modif -n":
+
+            while True:
+
+                verif_new_key_exist = None
+
+                new_dict_name = nwip("Nouvelle nomination du dict : ").strip().lower()
+                new_dict_name = '_'.join(new_dict_name.split())
+
+                if new_dict_name == "///84ck*987_765_kj89kj76--9kj*": break
+
+                if ancien_lecteur is not None and new_dict_name in ancien_lecteur:
+
+                    if isinstance (ancien_lecteur[new_dict_name], dict):
+                        GAE(erreur_a_afficher= "nom_is_dict")
+                        continue
+
+                    if isinstance (ancien_lecteur[new_dict_name], str):
+
+                        while verif_new_key_exist not in ("y", "n", "o"):
+
+                            verif_new_key_exist = nwip("Cette nomination existe déjà et pointe vers un contenu str\n" \
+                                                        "Voulez vous remplacer ce contenu ?\n"
+                                                        "Oui = y\n"
+                                                        "Non = y\n"
+                                                        ": ")
+
+                            if verif_new_key_exist in ("y", "o"):
+                                break
+
+                            elif verif_new_key_exist == "n":
+                                break
+
+                            else:
+                                GAE(erreur_a_afficher= "saisie_invalide")
+
+                    if verif_new_key_exist == "n":
+                        continue
+
+                if new_dict_name in contenu_res:
+                    GAE(erreur_a_afficher= "nom_reserve", if_contenu_res= contenu_res)
+                    continue
+
+                if any(x in new_dict_name for x in car_int):
+                    GAE(erreur_a_afficher= "car_int", if_car_int= car_int)
+                    continue
+
+                if new_dict_name == "":
+                    GAE(erreur_a_afficher= "nom_vide")
+                    continue            
+
+                else:
+                    #Changer la valeur de _repertoire
+                    lecteur_actuel["_repertoire"] = new_dict_name
+                    
+                    #Modifier le nom du dossier disque correspondant
+
+
+
+                
+                    
+
+
+
+
 
 
       

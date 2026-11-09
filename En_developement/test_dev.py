@@ -15,7 +15,7 @@ os.chdir(RTR)
 print(os.getcwd())
 
 #Définition des commandes/répertoires
-repertoires_reserves = ['_fconfig', '_chemindict', '_repertoire']
+repertoires_reserves = ['_fconfig', '_repertoire']
 caracteres_interdits = ['/', '"', "'", '!', '?', '*']
 commandes = {
                     'nf': "Créer une fiche",
@@ -45,12 +45,16 @@ chemin_lecteurjson = Path(RTR/"json"/"exempleindex.json")
 with open(RTR/chemin_lecteurjson, 'r', encoding='utf-8') as f:
     lecteurjson = json.load(f)
 
-    #Définition du lecteur de naviation.
-    #lecteur_actuel = dictionnaire dans lequel l'utilisateur se trouve.
-    lecteur_actuel = lecteurjson
+#Définition du lecteur de naviation.
+#lecteur_actuel = dictionnaire dans lequel l'utilisateur se trouve.
+lecteur_actuel = lecteurjson
 
-    #Initialisation du chemin du lecteur.
-    chemin_dict = lecteur_actuel['_chemindict']
+#Initialisation des variables de localisations.
+
+chemin_dict_actuel = Path("S")
+ancien_chemin_dict = ""
+repertoire_actuel = lecteur_actuel["_repertoire"]
+  
 
 #LANCEMENT DU PROGRAMME
 
@@ -58,25 +62,27 @@ with open(RTR/chemin_lecteurjson, 'r', encoding='utf-8') as f:
 while True:
 
     #Affichage du menu et vérification de la présence de fiches dans le lecteur actuel.
-    affichage_json(lecteur_actuel, chemin_dict)
-    verif_fiche_in_dict(lecteur_actuel)
+    affichage_json(lecteur= lecteur_actuel,
+                   chemindict= chemin_dict_actuel)
+    
+    verif_fiche_in_dict(lecteur= lecteur_actuel)
 
     #Choix de l'utilisateur.
-    user_selection = input(f"{chemin_dict}: ").strip().lower().replace(' ','_')
+    user_selection = input(f"{chemin_dict_actuel}: ").strip().lower().replace(' ','_')
 
     #L'utilisateur saisit "f"
     if user_selection.lower() == 'f':
-        lecture_fiches(lecteur_actuel)
+        lecture_fiches(lecteur= lecteur_actuel)
         continue
 
     #L'utilisateur saisit "ls".
     elif user_selection == 'ls':
-        affichage_ls(lecteur_actuel)
+        affichage_ls(lecteur= lecteur_actuel)
         continue
 
     #l'utilisateur saisit "cmd":
     elif user_selection == "cmd":
-         affichage_cmd(commandes)
+         affichage_cmd(cmd= commandes)
          continue
          
     #L'utilisateur saisit "nd".
@@ -84,7 +90,7 @@ while True:
          creation_dict(lecteur= lecteur_actuel,
                        ancien_lecteur= ancien_lecteur,
                         lecteurracine= lecteurjson,
-                         chemin_actuel= chemin_dict,
+                         chemin_actuel= chemin_dict_actuel,
                           chemin_json= chemin_lecteurjson,
                            contenu_res= contenu_reserve,
                             car_intrd= caracteres_interdits
@@ -97,7 +103,7 @@ while True:
                        lecteur= lecteur_actuel,
                         ancien_lecteur= ancien_lecteur,
                          rtr= RTR,
-                          chemin_dict= chemin_dict,
+                          chemin_dict= chemin_dict_actuel,
                            car_int= caracteres_interdits,
                             chemin_json= chemin_lecteurjson,
                              contenu_res= contenu_reserve
@@ -112,8 +118,9 @@ while True:
                       lecteur_racine= lecteurjson,
                        repertoire_reserve= repertoires_reserves,
                         car_int= caracteres_interdits,
-                         chemin_dict= chemin_dict,
-                          ancien_lecteur= ancien_lecteur)
+                         chemin_dict= chemin_dict_actuel,
+                          ancien_lecteur= ancien_lecteur,
+                            contenu_res=contenu_reserve)
          continue
          
          
@@ -123,27 +130,37 @@ while True:
             GAE(erreur_a_afficher= "no_back")
             continue
         else:
-            lecteur_actuel = back_exit(user_selection, historique, lecteur_actuel)
+            lecteur_actuel, chemin_dict_actuel = back_exit(user_selection, historique, lecteur_actuel, chemin_dict_actuel)
             if historique:
-                 ancien_lecteur = historique[-1]
+                 ancien_lecteur, ancien_chemin_dict = historique[-1]
             else:
-                 ancien_lecteur = None
-            chemin_dict = f"{lecteur_actuel['_chemindict']}"
+                 ancien_lecteur, ancien_chemin_dict = None, None
             continue
 
-    #def BACK_EXITT(user_selection, h)
-
     #L'utilisateur saisit un lecteur vers lequel naviguer.
+    (
+    lecteur_actuel,
+      ancien_lecteur,
+        chemin_dict_actuel,
+          ancien_chemin_dict,
+            repertoire_actuel
+            ) = navigation_inter_dict(
+                    user_selection= user_selection,
+                        ancien_lecteur= ancien_lecteur,
+                            lecteur_actuel= lecteur_actuel,
+                            historique= historique,
+                            chemin_dict= chemin_dict_actuel,
+                             ancien_chemin_dict= ancien_chemin_dict,
+                              repertoire_actuel= repertoire_actuel
+                              )
+    continue
 
-    #Vérification de la présence du lecteur selectionné dans les lecteurs naviguables.
-    elif user_selection in lecteur_actuel and isinstance(lecteur_actuel[user_selection], dict):
-         lecteur_actuel, ancien_lecteur, chemin_dict = navigation_inter_dict(user_selection= user_selection,
-                                ancien_lecteur= ancien_lecteur,
-                                 lecteur_actuel= lecteur_actuel,
-                                  historique= historique,
-                                   chemin_dict= chemin_dict)
-         continue
-    
-    #Erreur si le choix de l'utilisateur n'est pas reconnu.
-    else:
-        GAE(erreur_a_afficher= "dictnotfound")
+
+#todolist:
+
+#Supprimer la key link dans _fconfig et rendre le chemin des fiches dynamique.
+#Terminer le developpement de modif -n
+#_fconfig est créée avant la validation complète. Tu prévois un nettoyage, mais cela complexifie les annulations.
+#Ajouter le traceback aux except. Ameliorer les except
+#Reaffecter lecteur_actuel et historique apres supression d'un dict
+#Cohérence fichier json/disque
