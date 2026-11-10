@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 import json
-from modules.affichage import affichage_json, verif_fiche_in_dict, affichage_fiches
+from modules.affichage import affichage_json, verif_fiche_in_dict, affichage_fiches, affichage_ls
 from modules.navigation_json import back_exit, fiches
 from modules.modif_json import creation_dict, creation_fiche
 from modules.erreurs import dictnotfound
@@ -14,7 +14,8 @@ commandes_reserves = {
                     'nf': "Créer une fiche",
                     'nd': "créer un nouveau dictionnaire", 
                     'ls': "Affiches le contenu du lecteur actuel, et le contenu de ses redirections" , 
-                    'exit' : "Retour en arrière",
+                    'back' : "Retour en arrière",
+                    'exit' : "Quitter le programme",
                     'f' : "Afficher les fiches disponibles"}
 
 #Conversion du dictionnaire en liste pour qu'il soit utilisable en concaténation avec les autres listes.
@@ -26,7 +27,7 @@ def key_cmd_rsvr(dict):
 
 key_cmd_rsv=key_cmd_rsvr(commandes_reserves)
           
-contenu_reserve = (key_cmd_rsv + repertoires_reserves + caracteres_interdits)
+contenu_reserve = (key_cmd_rsv + repertoires_reserves)
 
 #Redéfinition du répertoire de travail.
 RTR = Path(__file__).parent.resolve()
@@ -65,24 +66,8 @@ while True:
 
     #L'utilisateur saisit "ls".
     if user_selection == 'ls':
-            for cle, contenu in sorted(lecteur_actuel.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
-                if isinstance(contenu, dict):
-                    print(f"\n----> [{cle}]:")
-                if isinstance(contenu, str):
-                     print(f"{cle} : {contenu}")
-
-                if isinstance(contenu, dict):
-                    for sous_cle, valeur in sorted(contenu.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
-                        if isinstance(valeur, dict):
-                            print(f"--> [{sous_cle}]")
-                            
-                        if isinstance(valeur, str):
-                             print(f'{sous_cle} : {valeur}')
-                             
-
-            input('\n \nEntrée pour continuer')
-
-            continue
+        affichage_ls(lecteur_actuel)
+        continue
 
     #L'utilisateur saisit "nd".
     if user_selection == 'nd':
@@ -112,6 +97,10 @@ while True:
 
     #Vérification de la présence du lecteur selectionné dans les lecteurs naviguables.
     elif user_selection in lecteur_actuel and isinstance(lecteur_actuel[user_selection], dict):
+            #Restriction de l'entrée dans _fcconfig
+            if user_selection == "_fconfig":
+                print("Accès refusé")
+                continue
             #Le lecteur actuel est transféré vers dans ancien_lecteur avant le changement de lecteur.
             ancien_lecteur = lecteur_actuel
             #Le lecteur actuel est répertorié dans l'historique avant la changement de lecteur.

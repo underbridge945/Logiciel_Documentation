@@ -48,3 +48,40 @@ def affichage_fiches(chemin):
     else:
         dictnotfound()
 
+#--------------------
+
+
+def affichage_ls(lecteur_actuel):
+    for cle, contenu in sorted(lecteur_actuel.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
+        if isinstance(contenu, dict):
+            print(f"\n----> [{cle}]:")
+        if isinstance(contenu, str):
+            print(f"{cle} : {contenu}")
+
+        if isinstance(contenu, dict):
+            for sous_cle, valeur in sorted(contenu.items(), key=lambda x: (isinstance(x[1], dict), x[0].lower())):
+                if isinstance(valeur, dict):
+                    print(f"--> [{sous_cle}]")
+                            
+                if isinstance(valeur, str):
+                    print(f'{sous_cle} : {valeur}')
+                             
+
+    input('\n \nEntrée pour continuer')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

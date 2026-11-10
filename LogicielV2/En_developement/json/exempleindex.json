@@ -1,0 +1,12 @@
+{
+                "_repertoire": "S",
+                "_fconfig": {
+                                "test": {
+                                                "description": "ok",
+                                                "link": "S\\test.txt"
+                                },
+                                "ok": {
+                                                "description": "ok"
+                                }
+                }
+}
