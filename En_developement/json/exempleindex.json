@@ -4,15 +4,9 @@
                                 "test": {
                                                 "description": "ok",
                                                 "link": "S\\test.txt"
-                                }
-                },
-                "test": {
-                                "_repertoire": "test",
+                                },
                                 "ok": {
-                                                "_repertoire": "ok",
-                                                "pp": {
-                                                                "_repertoire": "pp"
-                                                }
+                                                "description": "ok"
                                 }
                 }
 }

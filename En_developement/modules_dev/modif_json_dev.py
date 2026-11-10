@@ -247,8 +247,7 @@ def creation_fiche(lecteur_racine,
         try:
 
             lecteur_fconfig[nouvelle_fiche_nom] = {
-                'description': nouvelle_fiche_description,
-                'link': str(nouvelle_fiche_link)
+                'description': nouvelle_fiche_description
             }
 
             sauvegarder_json(
@@ -267,47 +266,17 @@ def creation_fiche(lecteur_racine,
         break
 
 
-def modif_dict(rtr,
-                chemin_json,
-                  lecteur_actuel,
-                    lecteur_racine,
-                      repertoire_reserve,
-                        car_int,
-                          chemin_dict,
-                            ancien_lecteur,
-                             contenu_res):
 
-    if lecteur_actuel["_repertoire"] in repertoire_reserve:
-        GAE(erreur_a_afficher= "modif_secure_repertory")
-        return
-
-    while True:
-
-        commandes = {
-            "Ajouter une key/value (str)" : "add",
-            "Ajouter un idctionnaire" : "nd",
-                    "Modifier une nomination (str)" : "modif",
-                    "Modifier le nom du dict" : "modif -n",
-                    "Supprimer une nomination" : "supp",
-                    "Supprimer ce dict" : "supp -d",
-                    }
-
-        print("\n")
-        for x, z in commandes.items():
-            print(f'{x} : {z}')
-        print("\n")
-        
-        #Demander la modification à faire
-        choix = nwip("Saisir une commande : ").lower().strip()
-
-        if choix == "///84ck*987_765_kj89kj76--9kj*": return
+ 
                     
-            #Ajouter une Key/Value
-       
-        elif choix == "nd":
-            creation_dict()
-      
-        elif choix == "add":
+
+
+def add_key_value(lecteur_actuel,
+                   car_int,
+                    repertoire_reserve,
+                     lecteur_racine,
+                      chemin_json
+                     ):
 
             save = sauvegarde_lecteur(lecteur_actuel)
 
@@ -317,7 +286,7 @@ def modif_dict(rtr,
 
                 new_key = nwip("Entrez une nomination : "
                             ).lower().strip()
-                if new_key == "///84ck*987_765_kj89kj76--9kj*": break
+                if new_key == "///84ck*987_765_kj89kj76--9kj*": return
                 new_key = '_'.join(new_key.split())
 
                 if any(caractere in new_key for caractere in car_int):
@@ -352,7 +321,7 @@ def modif_dict(rtr,
                         continue
                             
                 new_value = nwip("Entrez le texte correspondant : ")
-                if new_value == "///84ck*987_765_kj89kj76--9kj*": break
+                if new_value == "///84ck*987_765_kj89kj76--9kj*": return
 
                 try:
 
@@ -361,12 +330,17 @@ def modif_dict(rtr,
                     sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
 
                 except Exception:
-                    continue
+                    return
 
                 print("Succés\n")
-                break
-     
-        elif choix == "supp":
+                return
+
+def supp_key_value_dict(lecteur_actuel,
+                    chemin_dict,
+                     repertoire_reserve,
+                     lecteur_racine,
+                      chemin_json,
+                       ):
      
             while True:
 
@@ -378,7 +352,7 @@ def modif_dict(rtr,
                     content_to_delete = nwip("\nEntrez la nomination du contenu à supprimer : ").lower().strip()
                     content_to_delete = '_'.join(content_to_delete.split())
 
-                    if content_to_delete == "///84ck*987_765_kj89kj76--9kj*": break
+                    if content_to_delete == "///84ck*987_765_kj89kj76--9kj*": return
                         
                     elif content_to_delete in lecteur_actuel:
 
@@ -431,7 +405,7 @@ def modif_dict(rtr,
                                     chemin_file__to_delete = ( chemin_dict / content_to_delete ).resolve()
                                     chemin_parent = chemin_dict.resolve()
                                     chemin_cible = (chemin_parent / content_to_delete).resolve()
-                                    racine_autorise = Path(Path(rtr)/"S").resolve()
+                                    racine_autorise = Path("S").resolve()
 
                                     if (
                                     content_to_delete == chemin_file__to_delete.name
@@ -449,7 +423,7 @@ def modif_dict(rtr,
                                             sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
 
                                         except Exception:
-                                            break     
+                                            break
 
                                         try:
                                             shutil.rmtree(chemin_file__to_delete)
@@ -475,107 +449,133 @@ def modif_dict(rtr,
                          GAE(erreur_a_afficher= "dictnotfound")
                          continue
 
-        elif choix == "modif":
+def modif_dict(chemin_json,
+                  lecteur_actuel,
+                    lecteur_racine,
+                      repertoire_reserve,
+                        car_int,
+                          chemin_dict,
+                          ):
 
-                    verif_new_key_exist = None
+
+    verif_new_key_exist = None
+    
+    while True:
+
+        save = sauvegarde_lecteur(lecteur_actuel)
+
+        verif_new_key_exist = None
+
+        print(f'{lecteur_actuel["_repertoire"]}:')
+        affichage_json(lecteur_actuel, chemin_dict)
+
+        content_to_modif = nwip("Entrez la nomination du contenu à modifier : ").lower().strip()
+        content_to_modif = '_'.join(content_to_modif.split())
+
+        if content_to_modif == "///84ck*987_765_kj89kj76--9kj*": break
+
+        if content_to_modif not in lecteur_actuel:
+            GAE(erreur_a_afficher= "dictnotfound")
+            continue
+
+        if content_to_modif in lecteur_actuel:
+
+            if isinstance(lecteur_actuel[content_to_modif], dict):
+                GAE(erreur_a_afficher= "nom_is_dict")
+                continue
+
+            if isinstance(lecteur_actuel[content_to_modif], str):
+
+                while True:
+
+                    new_key = nwip("Entrez une nomination : "
+                                ).lower().strip()                           
+                    new_key = '_'.join(new_key.split())
+
+                    if new_key == "///84ck*987_765_kj89kj76--9kj*": break
+
+                    if new_key == content_to_modif:
+                        GAE(erreur_a_afficher= "same_name", m_a = None)
+                        continue
+
+                    if new_key in repertoire_reserve:
+                        GAE(erreur_a_afficher= "repertoire_res", if_repertoire_res= repertoire_reserve)
+                        continue
+
+                    if not new_key:
+                        new_key = content_to_modif
+
+                    if any(caractere in new_key for caractere in car_int):
+                        GAE(erreur_a_afficher= "car_int")
+                        continue
+    
+                    if new_key in repertoire_reserve:
+                        GAE(erreur_a_afficher= "repertoire_res", if_repertoire_res= repertoire_reserve)
+                        continue
+
+
+                    if (new_key in lecteur_actuel
+                    and isinstance(lecteur_actuel[new_key], str)
+                    and new_key != content_to_modif
+                    ):
                     
-                    while True:
+                        while verif_new_key_exist not in ("y", "n", "o"):
+                            verif_new_key_exist = nwip("Cette nomination existe déjà, voulez vous la remplacer ?\n"
+                                "Oui = y/o\n"
+                                "Non = n\n"
+                                ": ").lower().strip()
+                            
+                            if verif_new_key_exist not in ('y', 'n', 'o'):
+                                GAE(erreur_a_afficher= "saisie_invalide")
 
-                        save = sauvegarde_lecteur(lecteur_actuel)
+                    if (new_key in lecteur_actuel
+                    and isinstance(lecteur_actuel[new_key], dict)
+                    and new_key != content_to_modif
+                    ):
+                        GAE(erreur_a_afficher= "nom_is_dict")
+                        continue
 
-                        verif_new_key_exist = None
+                    if verif_new_key_exist == "n":
+                        continue
 
-                        print(f'{lecteur_actuel["_repertoire"]}:')
-                        affichage_json(lecteur_actuel, chemin_dict)
-        
-                        content_to_modif = nwip("Entrez la nomination du contenu à modifier : ").lower().strip()
-                        content_to_modif = '_'.join(content_to_modif.split())
-        
-                        if content_to_modif == "///84ck*987_765_kj89kj76--9kj*": break
-        
-                        if content_to_modif not in lecteur_actuel:
-                            GAE(erreur_a_afficher= "dictnotfound")
-                            continue
-        
-                        if content_to_modif in lecteur_actuel:
-        
-                            if isinstance(lecteur_actuel[content_to_modif], dict):
-                                GAE(erreur_a_afficher= "nom_is_dict")
-                                continue
-        
-                            if isinstance(lecteur_actuel[content_to_modif], str):
-        
-                                while True:
-        
-                                    new_key = nwip("Entrez une nomination : "
-                                                ).lower().strip()                           
-                                    new_key = '_'.join(new_key.split())
-        
-                                    if new_key == "///84ck*987_765_kj89kj76--9kj*": break
+                    new_value = nwip("Entrez le texte correspondant : ")
+                    if new_value == "///84ck*987_765_kj89kj76--9kj*": break
 
-                                    if new_key in repertoire_reserve:
-                                        GAE(erreur_a_afficher= "repertoire_res", if_repertoire_res= repertoire_reserve)
-                                        continue
+                    if not new_value:
+                        new_value = lecteur_actuel[content_to_modif]
 
-                                    if not new_key:
-                                        new_key = content_to_modif
-        
-                                    if any(caractere in new_key for caractere in car_int):
-                                        GAE(erreur_a_afficher= "car_int")
-                                        continue
-                    
-                                    if new_key in repertoire_reserve:
-                                        GAE(erreur_a_afficher= "repertoire_res", if_repertoire_res= repertoire_reserve)
-                                        continue
-        
-        
-                                    if (new_key in lecteur_actuel
-                                    and isinstance(lecteur_actuel[new_key], str)
-                                    and new_key != content_to_modif
-                                    ):
-                                    
-                                        while verif_new_key_exist not in ("y", "n", "o"):
-                                            verif_new_key_exist = nwip("Cette nomination existe déjà, voulez vous la remplacer ?\n"
-                                                "Oui = y/o\n"
-                                                "Non = n\n"
-                                                ": ").lower().strip()
-                                            
-                                            if verif_new_key_exist not in ('y', 'n', 'o'):
-                                                GAE(erreur_a_afficher= "saisie_invalide")
-        
-                                    if (new_key in lecteur_actuel
-                                    and isinstance(lecteur_actuel[new_key], dict)
-                                    and new_key != content_to_modif
-                                    ):
-                                        GAE(erreur_a_afficher= "nom_is_dict")
-                                        continue
-        
-                                    if verif_new_key_exist == "n":
-                                        continue
-        
-                                    new_value = nwip("Entrez le texte correspondant : ")
-                                    if new_value == "///84ck*987_765_kj89kj76--9kj*": break
-            
-                                    if not new_value:
-                                        new_value = lecteur_actuel[content_to_modif]
 
-            
-                                    try:
+                    try:
 
-                                        lecteur_actuel.pop(content_to_modif)
-                                        lecteur_actuel[new_key] = new_value
-            
-                                        sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
-            
-                                    except Exception:
-                                        break
+                        lecteur_actuel.pop(content_to_modif)
+                        lecteur_actuel[new_key] = new_value
 
-                                    print("succés")
-                                    break
+                        sauvegarder_json(save, lecteur_actuel, lecteur_racine, chemin_json)
 
-        elif choix == "modif -n":
+                    except Exception:
+                        break
+
+                    print("succés")
+                    break
+
+def modif_dict_name(chemin_dict, 
+                     lecteur_actuel, 
+                      ancien_lecteur,
+                       contenu_res,
+                        car_int,
+                         chemin_json, 
+                          lecteur_racine):
+
+            if ancien_lecteur is None:
+                GAE(erreur_a_afficher= "modif_secure_repertory", m_a = "Impossible de modifier le nom du dictionnaire SOURCE.")
+                return
 
             while True:
+
+                sauvegarde__chemin = chemin_dict
+                sauvegarde__lecteur = sauvegarde_lecteur(lecteur_actuel=lecteur_actuel)
+                sauvegarde__dictname = lecteur_actuel['_repertoire']
+                sauvegarde_value = None
 
                 verif_new_key_exist = None
 
@@ -584,7 +584,7 @@ def modif_dict(rtr,
 
                 if new_dict_name == "///84ck*987_765_kj89kj76--9kj*": break
 
-                if ancien_lecteur is not None and new_dict_name in ancien_lecteur:
+                if new_dict_name in ancien_lecteur:
 
                     if isinstance (ancien_lecteur[new_dict_name], dict):
                         GAE(erreur_a_afficher= "nom_is_dict")
@@ -597,10 +597,11 @@ def modif_dict(rtr,
                             verif_new_key_exist = nwip("Cette nomination existe déjà et pointe vers un contenu str\n" \
                                                         "Voulez vous remplacer ce contenu ?\n"
                                                         "Oui = y\n"
-                                                        "Non = y\n"
-                                                        ": ")
+                                                        "Non = n\n"
+                                                        ": ").strip().lower()
 
                             if verif_new_key_exist in ("y", "o"):
+                                sauvegarde_value = ancien_lecteur[new_dict_name]
                                 break
 
                             elif verif_new_key_exist == "n":
@@ -616,6 +617,10 @@ def modif_dict(rtr,
                     GAE(erreur_a_afficher= "nom_reserve", if_contenu_res= contenu_res)
                     continue
 
+                if new_dict_name == sauvegarde__dictname:
+                    GAE(erreur_a_afficher= "same_name", m_a = None)
+                    continue
+
                 if any(x in new_dict_name for x in car_int):
                     GAE(erreur_a_afficher= "car_int", if_car_int= car_int)
                     continue
@@ -625,25 +630,55 @@ def modif_dict(rtr,
                     continue            
 
                 else:
-                    #Changer la valeur de _repertoire
-                    lecteur_actuel["_repertoire"] = new_dict_name
+
+                    try:
+                        #Modifier le nom du dossier disque correspondant
+                        nv_chemin = chemin_dict.with_name(new_dict_name)                        
+                        chemin_dict = chemin_dict.rename(nv_chemin)
+
+                    except Exception as erreur:
+                        GAE(erreur_a_afficher= "echec_sauvegarde_disque", if_as_erreur= erreur, m_a = None)
+                        chemin_dict = sauvegarde__chemin
+                        return chemin_dict
+
+                    try:
+                        #Changer la valeur de _repertoire, modifier la nomination key du dictionnaire parent.
+                        ancien_lecteur[new_dict_name] = ancien_lecteur.pop(sauvegarde__dictname)
+                        lecteur_actuel["_repertoire"] = new_dict_name
+                        sauvegarder_json(sauvegarde= sauvegarde__lecteur, 
+                                        lecteur_actuel= lecteur_actuel,
+                                        chemin_json= chemin_json,
+                                            lecteur_racine=lecteur_racine)
+                        
+                    except Exception as erreur:
+                        GAE(erreur_a_afficher= "echec_sauvegarde_json", if_as_erreur= erreur, m_a = None)
+
+                        ancien_lecteur[sauvegarde__dictname] = ancien_lecteur.pop(new_dict_name)
+                        lecteur_actuel['_repertoire'] = sauvegarde__dictname
+                        if sauvegarde_value is not None:
+                            ancien_lecteur[new_dict_name] = sauvegarde_value
+
+
+                        try:
+                            #Modifier le nom du dossier disque correspondant                       
+                            chemin_dict = chemin_dict.rename(sauvegarde__chemin)
+
+                        except Exception as erreur:
+                            GAE(erreur_a_afficher= "echec_sauvegarde_disque", if_as_erreur= erreur, m_a = "Forte probabilité d'une incohérence entre le fichier JSON et l'arborescence DISQUE.")
+                            chemin_dict = sauvegarde__chemin
+
+                        return chemin_dict
+
+                    print("succés")
+                    return chemin_dict
                     
-                    #Modifier le nom du dossier disque correspondant
-
-
-
+                    
                 
-                    
 
 
+                    #Reaffecter lecteur_actuel et historique apres suppression.
 
 
-
-
-      
-        else:
-            GAE(erreur_a_afficher= "saisie_invalide")
-            continue
         
 
         

@@ -53,7 +53,7 @@ def back_exit(input_,historique, lecteur, chemin_dict):
                 return lecteur, chemin_dict
 
 #Consultation des fiches
-def lecture_fiches(lecteur):
+def lecture_fiches(lecteur, chemin_actuel):
 
     if '_fconfig' in lecteur:
             while True:
@@ -70,8 +70,8 @@ def lecture_fiches(lecteur):
     
                 if user_choice == "///84ck*987_765_kj89kj76--9kj*": break
 
-                elif user_choice.lower() in lecteur_fconfig:
-                    link = lecteur_fconfig[user_choice]['link']
+                elif user_choice in lecteur_fconfig:
+                    link = Path(chemin_actuel / (f"{user_choice}.txt"))
                     affichage_fiches(link)
                     nwip("Entré pour continuer")
                     break
@@ -111,4 +111,43 @@ def navigation_inter_dict(user_selection,
 
         else:
             GAE(erreur_a_afficher= "dictnotfound")
-            return lecteur_actuel, ancien_lecteur, chemin_dict, ancien_chemin_dict, repertoire_actuel
+            return (lecteur_actuel,
+                     ancien_lecteur,
+                       chemin_dict,
+                         ancien_chemin_dict,
+                           repertoire_actuel)
+
+def back_source(historique,
+                lecteur_actuel,
+                 chemin_dict_actuel,
+                  repertoire_actuel,
+                  lecteur_json,
+                   ancien_lecteur,
+                    ancien_chemin_dict):
+
+        if not historique:
+            GAE(erreur_a_afficher= "no_back", m_a = "Le répertoire actuel est déjà le répertoire SOURCE.")
+            return (lecteur_actuel,
+                lecteur_json,
+                chemin_dict_actuel,
+                repertoire_actuel,
+                historique,
+                ancien_chemin_dict,
+                ancien_lecteur)
+
+        if historique:
+            lecteur_actuel = lecteur_json
+            chemin_dict_actuel = Path("S")
+            repertoire_actuel = lecteur_actuel["_repertoire"]
+            historique = []
+            ancien_lecteur = None
+            ancien_chemin_dict = None
+
+        print("<- Source")
+        return (lecteur_actuel,
+                lecteur_json,
+                chemin_dict_actuel,
+                repertoire_actuel,
+                historique,
+                ancien_chemin_dict,
+                ancien_lecteur)

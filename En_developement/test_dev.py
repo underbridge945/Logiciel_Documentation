@@ -2,9 +2,24 @@
 import os
 from pathlib import Path
 import json
-from modules_dev.affichage_dev import affichage_json, verif_fiche_in_dict, affichage_fiches, affichage_ls, affichage_cmd
-from modules_dev.navigation_json_dev import back_exit, lecture_fiches, navigation_inter_dict
-from modules_dev.modif_json_dev import creation_dict, creation_fiche, modif_dict
+
+from modules_dev.affichage_dev import (affichage_json,
+                                        verif_fiche_in_dict,
+                                          affichage_fiches,
+                                            affichage_ls,
+                                              affichage_cmd)
+
+from modules_dev.navigation_json_dev import (back_exit,
+                                              lecture_fiches,
+                                                navigation_inter_dict,
+                                                 back_source)
+
+from modules_dev.modif_json_dev import (creation_dict,
+                                         creation_fiche,
+                                           modif_dict,
+                                            modif_dict_name,
+                                             supp_key_value_dict,
+                                              add_key_value)
 from modules_dev.erreurs_dev import GAE
 
 #INITIALISATION DU PROGRAMME
@@ -17,15 +32,19 @@ print(os.getcwd())
 #Définition des commandes/répertoires
 repertoires_reserves = ['_fconfig', '_repertoire']
 caracteres_interdits = ['/', '"', "'", '!', '?', '*']
-commandes = {
-                    'nf': "Créer une fiche",
-                    'nd': "Créer un nouveau dictionnaire", 
-                    'ls': "Affiches le contenu du lecteur actuel, et le contenu de ses redirections" , 
-                    'back' : "Retour en arrière",
-                    'exit' : "Quitter le programme",
-                    'f' : "Afficher les fiches disponibles",
-                    'md' : 'Modifier/supprimer un dictionnaire',
-                    'cmd' : 'Afficher les commandes du programme'
+commandes = {       
+                    'nf': "Créer une fiche.",
+                    'nd': "Créer un nouveau dictionnaire.",  
+                    'f' : "Afficher les fiches disponibles.",
+                    "supp" : "supprimer du contenu str ou un dict présent dans le répertoire.",
+                    "add" : "Ajouter du contenu str à un répertoire.",
+                    'md' : "Modifier contenu str d'un repertoire.",
+                    "md -n" : "Modifier le nom du répertoire actuel.",
+                    'ls': "Affiches le contenu du répertoire actuel et le contenu de ses redirections." ,
+                    'back' : "Retour en arrière.",
+                    "back -s": "Retour au lecteur SOURCE",
+                    'exit' : "Quitter le programme.",
+                    'cmd' : 'Afficher les commandes du programme.'
                     }
 
 #Conversion du dictionnaire en liste pour qu'il soit utilisable en concaténation avec les autres listes.
@@ -39,10 +58,10 @@ contenu_reserve = (key_cmd_rsv + repertoires_reserves)
 #initialisation de l'historique, du chemin du fichier json et de la variable ancien_lecteur.
 historique = []
 ancien_lecteur = None
-chemin_lecteurjson = Path(RTR/"json"/"exempleindex.json")
+chemin_lecteurjson = Path(Path("json") / Path("exempleindex.json"))
 
 #Ouverture du dictionnaire de navigation
-with open(RTR/chemin_lecteurjson, 'r', encoding='utf-8') as f:
+with open(chemin_lecteurjson, 'r', encoding='utf-8') as f:
     lecteurjson = json.load(f)
 
 #Définition du lecteur de naviation.
@@ -52,7 +71,7 @@ lecteur_actuel = lecteurjson
 #Initialisation des variables de localisations.
 
 chemin_dict_actuel = Path("S")
-ancien_chemin_dict = ""
+ancien_chemin_dict = None
 repertoire_actuel = lecteur_actuel["_repertoire"]
   
 
@@ -72,7 +91,8 @@ while True:
 
     #L'utilisateur saisit "f"
     if user_selection.lower() == 'f':
-        lecture_fiches(lecteur= lecteur_actuel)
+        lecture_fiches(lecteur= lecteur_actuel,
+                        chemin_actuel=chemin_dict_actuel)
         continue
 
     #L'utilisateur saisit "ls".
@@ -110,19 +130,62 @@ while True:
                              )
         continue
 
+    elif user_selection == "add":
+        add_key_value(lecteur_actuel= lecteur_actuel,
+                       lecteur_racine= lecteurjson,
+                        chemin_json= chemin_lecteurjson,
+                         car_int= caracteres_interdits,
+                          repertoire_reserve= repertoires_reserves)
+        continue
+
+    elif user_selection.replace("_", " ") == "md -n":
+        chemin_dict_actuel = modif_dict_name(lecteur_actuel= lecteur_actuel,
+                         ancien_lecteur= ancien_lecteur,
+                          chemin_dict= chemin_dict_actuel, 
+                           lecteur_racine= lecteurjson,
+                            chemin_json= chemin_lecteurjson,
+                             car_int= caracteres_interdits,
+                              contenu_res= contenu_reserve)
+        continue
+
+    elif user_selection == 'supp':
+        supp_key_value_dict(lecteur_actuel=lecteur_actuel,
+                             chemin_dict= chemin_dict_actuel,
+                              lecteur_racine= lecteurjson,
+                               chemin_json= chemin_lecteurjson,
+                                repertoire_reserve= repertoires_reserves)
+        continue
+
     #L'utilisateur saisit "md."
     elif user_selection == 'md':
-         modif_dict(rtr= RTR,
+        modif_dict(lecteur_actuel= lecteur_actuel,
+                   chemin_dict= chemin_dict_actuel,
+                   lecteur_racine= lecteurjson,
                     chemin_json= chemin_lecteurjson,
-                     lecteur_actuel= lecteur_actuel,
-                      lecteur_racine= lecteurjson,
-                       repertoire_reserve= repertoires_reserves,
-                        car_int= caracteres_interdits,
-                         chemin_dict= chemin_dict_actuel,
-                          ancien_lecteur= ancien_lecteur,
-                            contenu_res=contenu_reserve)
-         continue
-         
+                    car_int= caracteres_interdits,
+                    repertoire_reserve= repertoires_reserves)
+        continue
+
+    elif user_selection.replace("_", " ") == "back -s":
+
+        (lecteur_actuel,
+          lecteurjson,
+           chemin_dict_actuel,
+            repertoire_actuel,
+             historique,
+              ancien_chemin_dict,
+               ancien_lecteur
+        ) = back_source(
+              historique= historique,
+                lecteur_actuel= lecteur_actuel,
+                 chemin_dict_actuel= chemin_dict_actuel,
+                  repertoire_actuel= repertoire_actuel,
+                  lecteur_json= lecteurjson,
+                   ancien_lecteur= ancien_lecteur,
+                    ancien_chemin_dict= ancien_chemin_dict)
+            
+
+        continue
          
     #L'utilisateur saisit back ou exit.
     elif user_selection in ('exit', 'back'):
@@ -158,8 +221,7 @@ while True:
 
 #todolist:
 
-#Supprimer la key link dans _fconfig et rendre le chemin des fiches dynamique.
-#Terminer le developpement de modif -n
+
 #_fconfig est créée avant la validation complète. Tu prévois un nettoyage, mais cela complexifie les annulations.
 #Ajouter le traceback aux except. Ameliorer les except
 #Reaffecter lecteur_actuel et historique apres supression d'un dict
