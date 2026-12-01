@@ -568,7 +568,7 @@ def modif_dict_name(chemin_dict,
 
             if ancien_lecteur is None:
                 GAE(erreur_a_afficher= "modif_secure_repertory", m_a = "Impossible de modifier le nom du dictionnaire SOURCE.")
-                return
+                return chemin_dict
 
             while True:
 

@@ -1,0 +1,177 @@
+Manipulation de fichiers avec pathlib;
+
+    Pathlib permet globalement de manipuler des chemins de fichiers/dossiers.
+
+        Les attributs d'un objet Path:
+            Exemple: C:/utilisateur/Documents/test.txt:
+                chemin.name = test.txt
+                chemin.stem = test
+                chemin.suffix = .txt
+                chemin.suffixes = Retourne une liste si plusieurs extensions
+                chemin.parent = Documents
+                chemin.parents = C:/utilisateur/Documents
+                chemin.anchor = C:/
+                chemin.drive = C:
+                chemin.parts = Retourne le chemin en tuple
+
+        Paramètres:
+            exist_ok : Pas d'erreur si élément déjà existant
+            missing_ok : Pas d'erreur si l'élément n'existe pas
+            parents : crée les dossiers parents manquants
+            errors = "strict" (déclenche une erreur/par défaut), "ignore", "replace" : définis le traitement des erreurs d'encodage.
+            encoding : définir l'encodage
+            case_sensitive : Sensibilité à la casse
+
+
+        Les méthodes d'un objet Path:
+            
+            Création et construction de chemin:
+            Ne modifie pas le disque
+
+                Path(chemin):
+                    Output:
+                        Objet Path
+
+                Path.cwd():
+                    Récupérer le répertoire de travail courant actuel
+                        Output:    
+                            Objet Path
+
+                Path.home():
+                    Récupérer le dossier personnel de l'utilisateur
+                        Output:
+                            Objet Path
+
+                chemin.with_suffix("txt"):
+                    Crée un objet Path avec un suffix différent
+                        Output:
+                            Objet Path
+
+                chemin.parent():
+                    Retoune le chemin parent du chemin.
+                        Ouput:
+                            Objet Path
+
+                chemin.withname():
+                    Produit un fichier avec un autre nom.
+                        Output:
+                            Objet Path
+                
+                chemin.resolve(strict=False(Exiger l'existance du chemin)):
+                    Retourne le chemin absolu résolu
+                        Output
+
+                chemin.is_relative_to(chemin):
+                    True ou False selon si le chemin est relatif à un autre.
+
+            
+            Recherche et parcours de dossiers:
+
+                chemin.iterdir():
+                    Parcourir le contenu d'un dossier.
+                    Retourne des objets Path du contenu d'un dossier.
+                        Output: itérateur
+
+                chemin.glob/rglob(*, case_sensitive=None):
+                    glob : Recherche tous les fichiers txt du dossier. 
+                        * = zéro ou plusieurs caractères
+                        ? = exactement un caractère
+                        ** = recherche récursive
+                    rglob : fais la même chose mais de manière récursive.
+
+                chemin.walk()
+
+            Vérifications:
+
+                chemin.exist():
+                    Vérifier si ce chemin existe
+
+                chemin.is_file/dir():
+                    vérifier si c'est un fichier/dossier.
+
+                chemin.is_symlink():
+                    Vérifier si c'est un lien symbolique
+
+                chemin.match("*.py", case_sensitive=True):
+                    Vérifier si le chemin correspond à un motif
+
+            Lecture/écriture:
+
+                chemin.read_text(encoding=None, errors=None, newline=None):
+                    Lire un fichier txt.
+
+                chemin.write_text(contenu à écrire, encoding=None, errors=None, newline=None):
+                    Ecrire dans un fichier txt.  
+
+                chemin.open("r, w, a, x, +(écriture + lecture)", encoding=None, errors=None, newline=None):
+                    Ouvre un fichier. 
+
+            Création, renommage, déplacement, suppression:
+
+                chemin.rmdir(parents=False, exist_ok=True):
+                    Création d'un dossier, parents détermine si les dossier manquants doivent être crées, exist_ok gère les erreurs
+
+                chemin.rmdir():
+                    Supprimer un dossier
+
+                chemin.touch(exist_ok=True):
+                    Crée un fichier
+
+                chemin.unlink(missing_ok=False):
+                    Supprimer un fichier. ()
+
+                chemin.rename(destination/nouveau nom):
+                    Renommer ou déplacer un fichier/dossier
+                        Exemple: 
+                            chemin.rename(D:/documents/stats)
+                            chemin.rename("chemin2"),       
+
+                chemin.replace(chemin de remplacement):
+                    Renommer ou déplacer un fichier/dossier   
+
+                3.14 chemin.copy()
+                     chemin.copy_into()
+                     chemin.move()
+                     chemin.move_into()
+
+
+
+Manipulation de fichiers avec os;
+
+Manipulation de fichiers avec shutil:
+
+    Shutil est adapaté à la copie, au déplacement et à la supression de fichiers/dossiers sur le disque.
+
+    Dossier:
+
+        shutil.rmtree(chemin_du_dossier_à_supprimer): Supprimer un dossier et toute son imbrication sans corbeille.
+
+        shutil.copytree(src, dst, ignore=None(fichiers/dossiers à exclure), dirs_exist_ok=None(Autorise l'existance du dossier de destination)): Copier un dossier et tout son contenu.
+            Si la destination existe déjà, les dossiers fusionnent mais les fichiers de la copie
+            écrasent ceux dans le répertoire si ils ont le même nom que ces derniers.
+
+    Fichiers:
+
+        shutil.copy(source, destination):
+            Crée une copie du fichier source vers une copie destination.
+            Si la destination existe déjà, elle sera écrasé.
+            shutil.copy(chemin_du_fichier_à_copier)
+
+        shutil.copy2(Source, destination):
+            crée une copie d'un fichier avec plus de métadonées.
+            Si la destination éxiste déjà, elle sera écrasé
+
+    Both:
+
+        shutil.move(source, destination):
+            Permet de déplacement un fichier/dossier oude le de le renommer si le chemin est le même dans 
+            les deux paramètres.
+                exemple: shutil.move(documents/test.txt, documents/test1.txt) renomme test.txt en test1.txt
+
+    Autres:
+
+        shutil.disk_usage():
+            Obtenir l'espace disque Dispo/utilisé.
+
+        shutil.which():
+            Rechercher un exe dans le PATH.
