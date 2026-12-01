@@ -22,7 +22,7 @@ def affichage_json(lecteur,
     for key, value in sorted(
         lecteur.items(),
           key=lambda x:
-            (isinstance(x, dict),
+            (isinstance(x[1], dict),
               x[0].lower())):
 
         if isinstance(value, dict):
@@ -42,9 +42,6 @@ def verif_fiche_in_dict(lecteur):
 #Affichage des fiches
 def affichage_fiches(chemin):
 
-    #Conversion du chemin du fichier str --> Path
-    chemin = Path(chemin.replace("\\","/"))
-
     #Vérification de l'éxistance du fichier
     if chemin.is_file():
 
@@ -57,7 +54,7 @@ def affichage_fiches(chemin):
 
                 affichage = f.read()
 
-             except Exception:
+            except Exception:
                 return
 
 
@@ -66,7 +63,8 @@ def affichage_fiches(chemin):
 
     #Erreur si le fichier n'existe pas
     else:
-        GAE(erreur_a_afficher= "dictnotfound\n")
+        GAE(erreur_a_afficher= "dictnotfound",
+             m_a= "Le fichier n'existe pas.")
 
 #--------------------
 

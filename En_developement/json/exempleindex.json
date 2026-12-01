@@ -4,14 +4,22 @@
                                 "test": {
                                                 "description": "ok",
                                                 "link": "S\\test.txt"
+                                },
+                                "ok": {
+                                                "description": "ok"
                                 }
                 },
-                "test": {
-                                "_repertoire": "test",
-                                "ok": {
-                                                "_repertoire": "ok",
-                                                "pp": {
-                                                                "_repertoire": "pp"
+                "programmation": {
+                                "_repertoire": "programmation",
+                                "python": {
+                                                "_repertoire": "python",
+                                                "commandes": {
+                                                                "_repertoire": "commandes",
+                                                                "_fconfig": {
+                                                                                "modification_dossiers_fichiers": {
+                                                                                                "description": "fiche sur la manipulations des fichiers/dossiers avec python"
+                                                                                }
+                                                                }
                                                 }
                                 }
                 }
